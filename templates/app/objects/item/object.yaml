@@ -1,0 +1,35 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+display: title
+icon: cube
+fields:
+  - name: title
+    required: true
+    search: true
+    title: Title
+    type: text
+  - name: details
+    title: Details
+    type: longtext
+access:
+  - {role: user, read: team, create: true, edit: true}
+  - {role: manager, read: all, create: true, edit: true, archive: true}
+name: item
+namespace: example
+plural: Items
+title: Item
+type: example.item
+view:
+  columns:
+    - title
+  filters: []
+  group: none
+  lanes: ""
+  layout: table
+  search: ""
+  sort:
+    - direction: ascending
+      sortKey: title
+  version: 1

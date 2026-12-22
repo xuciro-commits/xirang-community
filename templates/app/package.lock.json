@@ -1,0 +1,30 @@
+{
+  "format": 2,
+  "package": "example",
+  "version": "0.1.0",
+  "requires": [],
+  "artifact": "sha256:9031b3527a14e3550dd720acdb7742301ca2ee3fee6d6e75bba061871dc29393",
+  "assets": {
+    "app/example": {
+      "digest": "sha256:ddc8d3d5c559fef151b846468013888c132a9c72f6369cc3009f1b0ae34dd4f1",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "object/example.item": {
+      "digest": "sha256:fc641236116b6997cb5061fd496a3b43bc605b4613d19d17daabfe65254de2e7",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.d399ce908e817bb8efa6c262e342f59aea8816a8776cad8641a792e31672fb9e",
+          "family": 1
+        }
+      ]
+    },
+    "page/example.item": {
+      "digest": "sha256:b641a91fd18a6f8b02e6a235d6bf8b56486a091214e191cd36ecfeefa9b7d4df",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    }
+  }
+}

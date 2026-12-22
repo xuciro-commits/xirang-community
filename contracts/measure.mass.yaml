@@ -1,0 +1,36 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: measure.mass
+major: 1
+title: Mass measurement
+actions:
+  - name: request
+    title: Request measurement
+    payload:
+      - {name: station, label: Station, type: text, required: true}
+      - {name: scan, label: Scan code, type: text, required: true}
+      - {name: work, label: Work reference, type: text, required: true}
+  - name: withdraw
+    title: Close measurement request
+    payload:
+      - {name: work, label: Work reference, type: text, required: true}
+  - name: capture
+    title: Accept mass evidence
+    payload:
+      - {name: binding, label: Instrument assignment, ref: field.binding, type: string, required: true}
+      - {name: scan, label: Scan code, type: text, required: true}
+      - {name: started, label: First reading, type: datetime, required: true}
+      - {name: captured, label: Last reading, type: datetime, required: true}
+      - {name: firstseq, label: First sequence, type: integer, required: true}
+      - {name: lastseq, label: Last sequence, type: integer, required: true}
+      - {name: mass, label: Net mass, type: quantity, required: true}
+reads: [results]
+readSchemas:
+  results:
+    - {name: station, description: Station, type: reference, required: true}
+    - {name: work, description: Work reference, type: string, required: true}
+    - {name: scan, description: Scan code, type: string, required: true}
+    - {name: mass, description: Net mass, type: quantity}
+    - {name: captured, description: Last reading, type: datetime}

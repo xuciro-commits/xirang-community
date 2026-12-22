@@ -1,0 +1,30 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: call
+version: 0.1.0
+title: Phone calls
+namespace: call
+description: The phone call capability, contract call/1. Apps that place calls declare uses call/1#dial on an action;
+  a tenant administrator binds an implementation in Admin → Capabilities. Until then the entry stays hidden.
+listing:
+  industries:
+  - general
+  domains:
+  - operations
+  keywords:
+  - call
+  - phone
+  - telephony
+  - dial
+  stage: preview
+  source:
+    ecosystem: Xirang
+    app: call
+    relation: original
+roots:
+- app: build
+  kind: contract
+  name: call
+artifact: call.json

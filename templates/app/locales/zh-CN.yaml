@@ -1,0 +1,14 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+Example: 示例应用
+Workspace: 工作区
+Item: 条目
+Items: 条目列表
+Title: 标题
+Details: 详情
+Territories: 区域
+"A starting point for a new application package. Rename example, then add objects, actions and pages.": 新应用包的起始模板。重命名 example 后即可按需添加对象、动作与页面。
+user: 成员
+manager: 主管

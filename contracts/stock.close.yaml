@@ -1,0 +1,19 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: stock.close
+major: 1
+title: Inventory
+description: Advance the closed date watermark on the stock ledger across package authorities.
+actions:
+  - name: close
+    title: Close stock period
+    description: Advance the stock ledger closed-before date watermark.
+    payload:
+      - {name: closedbefore, label: Closed before date, type: date, required: true}
+tests:
+  - name: closes
+    title: Advances stock closed-before date
+    action: close
+    payload: {closedbefore: "2026-11-01"}

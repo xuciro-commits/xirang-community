@@ -1,0 +1,19 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: example
+version: 0.1.0
+title: Example
+namespace: example
+description: A starting point for a new application package. Rename example, then add objects, actions and pages.
+listing:
+  industries: [general]
+  domains: [operations]
+  keywords: [example]
+  stage: test
+roots:
+  - app: build
+    kind: app
+    name: example
+artifact: example.json

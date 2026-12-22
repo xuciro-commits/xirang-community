@@ -1,0 +1,16 @@
+息壤（Xirang）著作权与专有权属声明 / Copyright & Proprietary Ownership Notice
+
+Copyright © 2026 许强 (Xu Qiang). 作者 / Author: 许强 (Xu Qiang).
+版权所有，保留一切权利。除依据有效《息壤专有软件商业许可协议 1.0》及官方签发离线实名授权证书（`.lic`）明示授予的受限运行权外，未经书面授权严禁安装、运行、复制、修改、仿制或分发。
+All rights reserved. Closed-source proprietary commercial software governed exclusively by Xirang Proprietary Software Commercial License Agreement 1.0 (LicenseRef-Xirang-Proprietary-1.0).
+
+1. 原始作者与著作权归属 / Original Authorship & Copyright Ownership
+息壤（Xirang）宿主内核、编译器、前端工作台、通信网关、扩展脚手架、能力契约及全部官方自研产品包中由许强依法享有权利的自有成果，其原始作者署名权与著作权由许强（Xu Qiang）个人独立持有。形而（Xinger / 形而科技）为专有品牌及授权商业发行与运营主体；企业设立本身不构成著作权自动转移，任何商业发行授权、许可或权利安排均以有效书面法律文件及适用法律为准。
+
+Xu Qiang personally holds original authorship moral rights and first-party copyrights in Xirang, its official packages, capability contracts, and extension templates. Xinger (形而 / 形而科技) serves as the proprietary brand and authorized commercial operating venture; incorporation alone does not transfer copyright ownership absent valid written legal instruments.
+
+2. 闭源专有商业许可与分层实名准入 / Closed-Source Commercial Licensing & Tiered Real-Name Admission
+息壤全栈宿主、官方自研产品包、公开能力契约规范与扩展脚手架模板均受《息壤专有软件商业许可协议 1.0》（LicenseRef-Xirang-Proprietary-1.0）专有保护，不属于开源软件。运行本软件须凭官方渠道经实名资质核验后签发的 Ed25519 数字签名离线授权证书（`.lic`）或书面商业主合同（含面向高校师生非商业科研与关联方合并口径达标小微企业的官方 0 元年度离线实名扶持证书，以及面向中大型企业与集团的付费企业商业版许可；严格排除 Anthropic 及其全系模型、工具与付费/在用客户）。本软件随附或调用的第三方开源依赖库各自保留其原始许可证（详见 `NOTICE` 与 `THIRD_PARTY_NOTICES.md`）。
+
+3. 人类主导架构与净室独立研发证据链 / Human-Led Architecture & Clean-Room R&D Provenance
+本项目由许强主导顶层架构设计、领域本体建模、工程取舍、代码审查与验收，并结合工程工具与合规研发管线实现。著作权与商业秘密主张严格限于依法受保护的自有原创成果，不将第三方开源组件或公共法规标准数据据为自有。完整的私有 Git 提交演进历史、架构设计规范、确定性构建哈希与版本记录构成独立净室研发过程的完整证据链。

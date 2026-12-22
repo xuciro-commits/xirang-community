@@ -1,0 +1,72 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: gl.post
+major: 2
+title: General ledger v2
+description: Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors across package authorities.
+actions:
+  - name: post
+    title: Post voucher
+    description: Post a rule-driven or explicit multi-leg business voucher with dual-currency and four-document lineage anchors.
+    payload:
+      - {name: book, label: Accounting book, type: text}
+      - {name: title, label: Reference, type: text, required: true}
+      - {name: on, label: Posting date, type: date}
+      - {name: voucherword, label: Voucher category word, type: text}
+      - {name: rule, label: Posting rule, type: text}
+      - {name: amount, label: Net amount, type: decimal}
+      - {name: taxamount, label: Tax amount, type: decimal}
+      - {name: inventorydelta, label: Inventory valuation delta, type: decimal}
+      - {name: originalcurrency, label: Original currency, type: text}
+      - {name: exchangerate, label: Exchange rate, type: decimal}
+      - {name: originalamount, label: Original currency amount, type: decimal}
+      - {name: sourcetype, label: Source document type, type: text}
+      - {name: sourceid, label: Source document, type: text, refType: sourcetype}
+      - {name: evouchertype, label: Electronic voucher type, type: text}
+      - {name: evoucherid, label: Electronic voucher, type: text, refType: evouchertype}
+      - {name: settlementtype, label: Settlement document type, type: text}
+      - {name: settlementid, label: Settlement document, type: text, refType: settlementtype}
+      - {name: party, label: Counterparty code, type: text}
+      - {name: costcenter, label: Cost center code, type: text}
+      - {name: cashflowsection, label: Cash flow activity, type: text}
+      - {name: remarks, label: Remarks, type: text}
+      - {name: leg1account, label: Leg 1 account, type: text}
+      - {name: leg1side, label: Leg 1 side, type: text}
+      - {name: leg1amount, label: Leg 1 amount, type: decimal}
+      - {name: leg1originalamount, label: Leg 1 original amount, type: decimal}
+      - {name: leg1party, label: Leg 1 counterparty, type: text}
+      - {name: leg1costcenter, label: Leg 1 cost center, type: text}
+      - {name: leg1cashflow, label: Leg 1 cash flow activity, type: text}
+      - {name: leg2account, label: Leg 2 account, type: text}
+      - {name: leg2side, label: Leg 2 side, type: text}
+      - {name: leg2amount, label: Leg 2 amount, type: decimal}
+      - {name: leg2originalamount, label: Leg 2 original amount, type: decimal}
+      - {name: leg2party, label: Leg 2 counterparty, type: text}
+      - {name: leg2costcenter, label: Leg 2 cost center, type: text}
+      - {name: leg2cashflow, label: Leg 2 cash flow activity, type: text}
+      - {name: leg3account, label: Leg 3 account, type: text}
+      - {name: leg3side, label: Leg 3 side, type: text}
+      - {name: leg3amount, label: Leg 3 amount, type: decimal}
+      - {name: leg3originalamount, label: Leg 3 original amount, type: decimal}
+      - {name: leg3party, label: Leg 3 counterparty, type: text}
+      - {name: leg3costcenter, label: Leg 3 cost center, type: text}
+      - {name: leg3cashflow, label: Leg 3 cash flow activity, type: text}
+      - {name: leg4account, label: Leg 4 account, type: text}
+      - {name: leg4side, label: Leg 4 side, type: text}
+      - {name: leg4amount, label: Leg 4 amount, type: decimal}
+      - {name: leg4originalamount, label: Leg 4 original amount, type: decimal}
+      - {name: leg4party, label: Leg 4 counterparty, type: text}
+      - {name: leg4costcenter, label: Leg 4 cost center, type: text}
+      - {name: leg4cashflow, label: Leg 4 cash flow activity, type: text}
+  - name: reverse
+    title: Reverse voucher
+    description: Reverse a posted business voucher in an open period without editing original facts.
+    payload:
+      - {name: on, label: Reversal date, type: date}
+tests:
+  - name: posts
+    title: Posts a VAT-split electronic purchase voucher
+    action: post
+    payload: {book: DEFAULT, title: GL-V2-001, rule: PURCHASE_INVOICE, amount: 1000, taxamount: 130, inventorydelta: 0, originalcurrency: CNY, exchangerate: 1, originalamount: 1130, on: "2026-11-10", sourcetype: purchasing.purchase_invoice, sourceid: PINV-001, evouchertype: evoucher.voucher, evoucherid: EV-001}

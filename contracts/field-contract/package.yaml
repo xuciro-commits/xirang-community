@@ -1,0 +1,23 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: field-contract
+version: 0.1.3
+title: Field contracts
+namespace: fieldcontract
+description: Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.
+listing:
+  industries: [general, manufacturing]
+  domains: [inventory, production]
+  keywords: [measurement, label, mes, agv, rcs]
+  stage: preview
+  source: {ecosystem: Xirang, app: field, relation: original}
+roots:
+  - {app: build, kind: contract, name: measure.mass}
+  - {app: build, kind: contract, name: label.print}
+  - {app: build, kind: contract, name: field.execute}
+  - {app: build, kind: contract, name: field.alert}
+  - {app: build, kind: contract, name: station.pass}
+  - {app: build, kind: contract, name: material.move}
+artifact: field-contract.json

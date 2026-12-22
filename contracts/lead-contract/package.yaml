@@ -1,0 +1,31 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: lead-contract
+version: "0.1.0"
+title: Lead Intake Contract
+namespace: leadintake
+description: Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.
+listing:
+  industries:
+  - general
+  domains:
+  - sales
+  - marketing
+  keywords:
+  - lead
+  - intake
+  - portal
+  - inquiry
+  - contract
+  stage: preview
+  source:
+    ecosystem: Xirang
+    app: lead-intake
+    relation: original
+roots:
+- app: build
+  kind: contract
+  name: lead.intake
+artifact: lead-contract.json

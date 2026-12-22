@@ -1,0 +1,42 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: field.execute
+major: 1
+title: Controlled device operation
+actions:
+  - name: request
+    title: Request operation
+    payload:
+      - {name: station, label: Station, type: text, required: true}
+      - {name: capability, label: Device capability, type: text, required: true}
+      - {name: work, label: Work reference, type: text, required: true}
+  - name: take
+    title: Authorize one execution
+    payload:
+      - &endpoint {name: endpoint, label: Actuator, type: string, ref: field.endpoint, required: true}
+      - &serial {name: serial, label: Receipt serial, type: text, required: true}
+  - name: rejectjob
+    title: Refuse execution
+    payload:
+      - *endpoint
+      - &reason {name: reason, label: Outcome details, type: text, required: true}
+  - name: result
+    title: Record device outcome
+    payload:
+      - *endpoint
+      - *serial
+      - {name: outcome, label: Outcome, type: text, required: true}
+      - *reason
+  - name: scan
+    title: Scan physical receipt
+    payload: [*endpoint, *serial]
+reads: [results]
+readSchemas:
+  results:
+    - {name: capability, description: Device capability, type: string, required: true}
+    - {name: station, description: Station, type: reference, required: true}
+    - {name: work, description: Work reference, type: string, required: true}
+    - {name: state, description: State, type: string, required: true}
+    - {name: serial, description: Receipt serial, type: string}

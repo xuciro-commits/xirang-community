@@ -1,0 +1,13 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: label.print
+major: 1
+title: Label printing
+actions:
+  - name: request
+    title: Request label
+    payload:
+      - {name: station, label: Station, type: text, required: true}
+      - {name: code, label: Label code, type: text, required: true}

@@ -1,0 +1,31 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: station.pass
+major: 1
+title: Production station pass-through
+actions:
+  - name: request
+    title: Arm station pass-through
+    payload:
+      - {name: station, label: Station, type: text, required: true}
+      - {name: work, label: Work reference, type: text, required: true}
+      - {name: workcenter, label: Center Code, type: text, required: true}
+      - {name: serial, label: Scan code, type: text, required: true}
+  - name: check
+    title: Verify station pass-through
+    payload:
+      - {name: scan, label: Scan code, type: text, required: true}
+      - {name: passed, label: Interlock passed, type: boolean, required: true}
+      - {name: metric, label: Process reading, type: text, required: true}
+      - {name: reason, label: Outcome details, type: text}
+reads: [passes]
+readSchemas:
+  passes:
+    - {name: station, description: Station, type: reference, required: true}
+    - {name: work, description: Work reference, type: string, required: true}
+    - {name: workcenter, description: Center Code, type: string, required: true}
+    - {name: serial, description: Scan code, type: string, required: true}
+    - {name: state, description: State, type: string, required: true}
+    - {name: metric, description: Process reading, type: string}

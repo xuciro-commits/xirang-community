@@ -1,0 +1,160 @@
+息壤专有软件商业许可协议 1.0
+Xirang Proprietary Software Commercial License Agreement 1.0
+(SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0)
+
+Copyright © 2026 许强 (Xu Qiang). 作者 / Author: 许强 (Xu Qiang).
+版权所有，保留一切权利（All Rights Reserved）。
+
+【重要法律与格式条款提示】
+本软件系闭源专有商业软件（Proprietary Commercial Software），既非开源软件，亦不适用任何无条件免费公开许可。未经许可方依本协议签发有效的密码学数字签名《息壤实名授权证书》（`.lic`）或签署书面商业许可主合同，任何自然人、法人或其他组织均无权下载、安装、激活、运行、复制、集成、修改或分发本软件之任何部分。请您务必审慎阅读并充分理解本协议全部内容，特别是以加粗形式提示的准入排除、使用限制、合规核验、担保免责、责任上限、违约救济及管辖条款。您下载、安装、导入授权证书、启动或以任何方式运行本软件，即视为您本人及您所代表的组织已完整阅读、充分理解并不可撤销地接受本协议全部条款之法律约束。如您不同意本协议任何条款，或您属于本协议定义的“受排除主体”，请立即停止一切获取、安装与运行行为并彻底销毁您所持有之全部本软件副本。
+
+1. 定义
+
+1.1 “著作权人”：指许强（Xu Qiang），其依法独立享有本软件全部自有研发成果的原始著作权、作者署名权、商业秘密权益及独立提起知识产权维权诉讼与保全的权利。
+1.2 “授权发行方”：指著作权人本人，或经著作权人有效书面法律文件授权负责本软件商业市场运营、客户实名审核、授权证书签发、商务签约开票及技术支持服务的企业法人主体（包括形而 / Xinger / 形而科技旗下指定运营实体）。凡由授权发行方企业法人与被许可人签署商业合同、订单或提供有偿服务的，相关合同履约义务与商业责任由该签约企业法人独立承担，著作权人个人不就该等企业商业合同承担个人连带责任或无限责任；著作权人及获其授权的授权发行方均独立或共同享有对任何违约使用及侵犯知识产权行为追究法律责任的权利。
+1.3 “许可方”：依具体语境指著作权人及/或授权发行方。
+1.4 “本软件”：指息壤（Xirang）宿主运行时二进制程序、单车道事务内核、包编译器、前端工作台、实时语音与全渠道通信网关、命令行工具、全部官方产品包、声明式业务本体与领域模型（涵盖对象结构、状态机、动作契约、校验与财务/排程核算规则、视图布局、工作流、权限矩阵、原生矢量套打模板、随包交互导览剧本、演示种子与操作手册）、官方发布的扩展开发脚手架模板与能力接口契约规范、受控安全审阅状态下的源代码，以及上述各项的任何更新、补丁、容器镜像与衍生构建制品。本软件随附或调用的第三方开源依赖组件，各自适用其原始许可证（详见 `NOTICE` 与 `THIRD_PARTY_NOTICES.md`）。
+1.5 “授权证书”：指许可方通过官方渠道经实名主体资质核验后，采用 Ed25519 非对称密码学数字签名技术签发的离线电子许可凭证文件（`.lic`）及配套书面商业授权确认单，其中载明实名被许可人法定全称、统一社会信用代码（或等效法定登记号）、授权档位、关联方合并规模上限、活跃用户席位与财务账套上限、有效期限及技术支持等级。
+1.6 “关联方”：指直接或间接控制某一主体、受该主体控制，或与该主体共同处于同一自然人、法人、集团或一致行动人实际控制之下的任何公司、合伙企业、分支机构或其他组织。“控制”包括直接或间接持有百分之二十五（25%）及以上的股权、表决权或收益权，或通过协议安排、董事会席位及经营管理权能够对该主体的财务与运营决策施加决定性影响。
+1.7 “Anthropic”：指 Anthropic, PBC 及其母公司、子公司、分支机构、关联方、权利义务继受方，以及受其雇佣、委派、资助或控制的代理方与承包商。
+1.8 “Anthropic 模型与服务”：指由 Anthropic 研发、拥有、训练、运营或提供的任何人工智能模型（包括但不限于 Claude、Opus、Sonnet、Haiku 全系列及其任何历史、后续、微调、蒸馏或衍生版本）、API 接口、订阅服务、客户端与研发工具（包括但不限于 Claude Code），无论系由 Anthropic 直接提供，还是通过第三方云平台（如 AWS Bedrock、Google Cloud Vertex AI 等）、应用市场、IDE 插件、代理商或中转网关间接分发、转售或调用。
+1.9 “受排除主体”：指下列任一自然人、法人或其他组织：
+  (a) Anthropic，以及为 Anthropic 提供数据采集、爬虫抓取、语料清洗、模型训练、标注评测、算力支持或商业推广服务的供应商与合作方；
+  (b) 任何正在直接或间接向 Anthropic 支付费用、采购、订阅，或在其生产经营、研发办公、技术服务中使用任何 Anthropic 模型与服务的客户或用户（含通过第三方云账单、代理充值、企业集采或软件集成向 Anthropic 贡献收入或调用量的主体及其关联方）。
+1.10 “合格被许可人”：指不属于第 1.9 条“受排除主体”，且已通过许可方官方渠道合法取得真实、有效、未过期且与自身法定主体及实际规模完全相符之授权证书的实名自然人、高等院校、科研机构或企业法人。
+
+2. 分层商业授权、免费扶持准入与关联方合并防拆单规则
+
+2.1 持证准入与权利严格保留：仅合格被许可人在其所持有效授权证书载明的实名主体、授权档位、活跃席位/账套限额、合并规模阈值及有效期限内，享有非独占、不可转让、不可转许可、不可分拆的在自控环境中安装与运行本软件编译态制品的有限权利。本协议未明示授予的一切著作权、专利申请权、商标权及商业秘密权益，均由著作权人严格保留，不构成任何默示许可或权利穷竭。
+2.2 三类官方授权档位（以所持授权证书载明参数及官方渠道当期有效规则为准）：
+  (a) 教育与科研免费版（0 元公益离线实名证书）：仅限经官方渠道实名核验的高等院校、职业院校、在校师生及非营利学术科研机构，专门用于课堂教学、实验实训及非商业性学术科研课题，享有随包文档导览及官方公示的教育社区支持；**严禁用于校办企业生产经营、横向商业委托交付、医疗/商业机构日常运营或任何对外创收活动**；
+  (b) 小微企业扶持免费版（0 元扶持离线实名证书）：仅限按**被许可人及其全部关联方合并口径**计算的员工总人数（含全日制员工、劳务派遣、常驻外包及兼职折算人员）与上一完整会计年度（或最近连续十二个月滚动）合并营业收入均未超过许可方官网当期公示上限（或授权证书载明规模上限，以较低者为准）的独立法人小微企业，用于其自身日常合法内部经营，享有在线文档支持及可按需选购的付费技术支持服务包；**任何超阈值企业、多法人集团、上市公司、国有企业、事业单位或其下属子公司、参控股关联企业、分支机构，均不具备申领或使用小微企业扶持免费版的资格**；
+  (c) 企业商业版（付费商业许可）：适用于合并人员或合并营收超出小微扶持阈值的企业、多法人集团、关联企业集群，以及需要多账套集团管控、原厂服务等级协议（SLA）、专属工单、远程/现场技术支持或定制商务条款的客户，按双方签署的书面商业许可合同或商业订单执行。
+2.3 **超标申报升级与严禁借壳拆单**：持有小微企业扶持免费版证书的被许可人，在其自身及关联方合并人员或合并营收任一指标超出免费阈值之日起三十（30）个日历日内或证书到期前（以较早者为准），必须主动向许可方书面申报并升级采购企业商业版授权。**任何主体严禁通过新设或拆分关联小微企业、空壳公司、借用个人或高校师生名义代领、提供虚假财税与人员证明、或将单一授权证书跨多个非授权运行实例复制部署（“一证多开”）等方式规避商业付费义务；一经查实，其所持 0 元授权证书自始无效（void ab initio），视为自始无证侵权运行。**
+2.4 **与 Anthropic 生态的绝对互斥**：受排除主体自始无权申请、持有或行使任何档位的授权证书（含 0 元免费档与付费商业版）。合格被许可人在授权期内一旦开始采购、订阅、付费或使用任何 Anthropic 模型与服务（或成为受排除主体的关联方），其所持授权证书及本协议项下全部运行权限自该事实发生之时起**无需通知即自动终止**，已支付的任何商业许可或维保费用不予退还；曾属第 1.9(b) 项的主体仅在彻底终止向 Anthropic 付费、退订并完全清退全部 Anthropic 模型与服务后，方可重新向官方渠道申请授权资格核验。
+
+3. 闭源保护、法定技术保护措施（TPM）、受控只读审计与扩展开发边界
+
+3.1 **闭源商业秘密与法定技术保护措施**：本软件核心源代码、内核机制、编译器实现、二进制结构及未公开技术规范均属著作权人核心商业秘密与专有著作权资产。本软件内置的 Ed25519 授权证书数字签名校验、实名主体与规模限额绑定、系统时钟篡改检测、制品哈希完整性校验、AI/MCP 客户端准入拦截以及运行界面常驻的实名授权水印，均构成《中华人民共和国著作权法》第四十九条及《计算机软件保护条例》第二十四条所保护的**法定著作权技术保护措施（Technical Protection Measures）**。**除适用法律强制规定不可通过合同排除的极少数法定情形外，任何个人或组织严禁对本软件任何二进制程序、前端构建产物、产品包或许可证模块实施反编译、反汇编、逆向工程、内存劫持、公钥替换、二进制打补丁、回拨或冻结系统时钟、抓包破译或以任何技术手段避开、破坏上述技术保护措施。**
+3.2 付费商业客户受控只读源码安全审计（只看不拷）：任何授权档位默认均仅交付编译态运行制品，不交付核心源代码。仅针对已签署企业商业版正式主合同及《受控只读源码安全审计专项保密协议》（NDA）、且因法定信息安全或内控审计确需核查源码的付费企业客户，许可方可在其自控的物理离线终端或禁用克隆/下载/剪贴板外传的受控只读环境中，开放嵌入客户专属追踪水印的只读源码参考审阅；审阅方严禁拍照、录屏、摘抄、复制、缓存、外传或利用审阅获知的架构细节开发任何竞争性软件。
+3.3 专有扩展开发授权与业务数据迁出自由：合格被许可人及同样符合第 1.10 条资格的授权实施服务商，可在遵守本协议前提下参阅官方公布的声明式扩展规范、能力接口契约及应用脚手架模板（上述契约与模板均受本协议专有著作权保护，不适用任何开源许可证），**仅限于开发、编译及部署运行在合法持证息壤宿主实例之上的独立扩展包与外部系统连接器**。合格被许可人完整拥有其在运行本软件过程中录入和生成的自身业务数据及独立编写的扩展配置权属，可随时通过系统内置的 SHA-256 一致性归档功能完整导出自身业务数据，许可方绝不通过技术手段锁定客户自有业务数据。
+3.4 **严禁仿制兼容运行时、抄袭业务本体与擅自发布基准评测**：任何个人或组织严禁利用、转译、提取或模仿本软件的内核接口协议（Protobuf / WASM ABI）、能力契约规范、28 款官方业务套件的领域本体模型（包括但不限于对象字段体系、状态流转、会计与排程规则、单据套打版式及交互导览设计）或公开文档结构，用于设计、开发、验证、训练或宣传任何可替代本软件的竞争性运行时、兼容引擎、模拟器或同类企业管理软件。未经许可方事先书面同意，不得向第三方公开发布针对本软件的性能基准测试结果（Benchmark）、安全渗透测试报告或内部架构分析。
+
+4. 严禁白标换皮、变相转售与未授权云托管
+
+未经许可方事先签署专项书面商业合作协议明确授权，任何个人或组织严禁直接或通过关联方、集成商、分包商、挂靠主体间接实施下列任一行为：
+(a) **禁止擅自分发与夹带收费**：向任何第三方销售、转售、分发、出租、出借、共享、转许可或交付本软件安装包、容器镜像、官方产品包或授权证书，或将本软件使用价值拆分、隐匿包装在实施服务费、咨询费、定制开发费、服务器一体机硬件款、运维托管费或招投标总包价款中变相售卖；
+(b) **禁止白标换皮与冒名投标**：删除、遮挡、通过样式表隐藏、篡改或替换本软件界面、页脚、关于页、单据水印、包命名空间或文档中的“息壤”、“Xirang”、“形而”、“Xinger”品牌标识及实名授权证书水印，或将本软件伪装成自身自有知识产权平台、底座、行业套件对外宣传、演示、申请软著、参与招投标或向客户交付；
+(c) **禁止经营第三方托管服务**：利用本软件为第三方提供商业性 SaaS、PaaS、多租户云托管、代运营账套、外包记账平台或任何共享实例服务。
+
+5. 全面禁止大模型语料抓取蒸馏及 Anthropic 全链路刚性封禁
+
+5.1 **全行业大模型训练与蒸馏禁令**：未经著作权人专项书面许可，任何个人或组织严禁通过爬虫、脚本、导出或人工方式抓取、复制、收集本软件任何代码、编译制品、声明式业务本体模型、能力契约、界面视觉、`/llms.txt` 与 `/docs/*.md` 文档镜像或系统运行输出，将其用于任何机器学习算法、大语言模型或代码生成模型的预训练、微调（Fine-tuning）、强化学习对齐、模型蒸馏（Distillation）、向量库商业分发或合成训练语料构建。
+5.2 **Anthropic 全系绝对封禁**：严禁将任何 Anthropic 模型与服务接入本软件的 AI 网关、智能体委派运行时、MCP 接口、外部连接器、语音网关或自动化工作流；严禁使用任何 Anthropic 模型与服务（含 Claude Code 及第三方云或 IDE 内置的 Anthropic 模型）读取、分析、生成、修改、调试、审计或处理本软件的任何代码、声明式包模型、文档、接口载荷或运行数据。
+5.3 合规 AI 自由接入与离线零静默遥测：合格被许可人在严格遵守第 5.1、5.2 条且确保零数据流向 Anthropic 的前提下，可自主配置并调用任何非 Anthropic 厂商模型或企业内网自托管本地推理节点。本软件在私有化及离线机房部署形态下保持零强制外网连接与零后台静默遥测。
+
+6. 作者署名权、法定权利管理信息（RMI）与专有商标
+
+6.1 知识产权归属：本协议仅授予受限运行许可，不构成任何著作权、商业秘密或商标权的所有权转让。许强（Xu Qiang）依法完整保留本软件全部自有成果的作者署名权与著作权。
+6.2 **严禁破坏权利管理信息**：本软件源码与配置文件顶部的四行 `Copyright` / `Author` / `SPDX` 声明、发行包内的 `LICENSE` / `COPYRIGHT` / `NOTICE` / `TRADEMARKS.md` / `REUSE.toml`、前端与制品内嵌版权横幅、密码学指纹以及运行界面展示的实名授权证书水印，均属《中华人民共和国著作权法》保护的**法定权利管理信息（Rights Management Information）**；任何擅自移除、遮蔽、伪造或篡改行为均构成独立法定侵权。
+6.3 专有商标保留：“息壤”、“Xirang”、“形而”、“形而科技”、“Xinger”及相关分形几何图形标识均属权利人专有商标与商号标识，本协议不授予任何商标许可。
+
+7. 第三方开源组件归属与客户数据主权
+
+7.1 第三方组件独立归属：本软件编译制品在遵循各自原始开源许可证的前提下链接或使用了若干第三方开源软件库及公共标准数据集（详见随附 `NOTICE` 与 `THIRD_PARTY_NOTICES.md`），该等第三方组件的著作权归其各自原始权利人所有。本软件自有闭源专有代码与声明式业务包不因调用上述标准库而转化为开源软件。
+7.2 客户数据主权：合格被许可人在合法运行本软件期间录入及产生的业务账本记录、单据文件与附件完全归被许可人所有，不因使用本软件而发生任何数据权属转移。
+
+8. 许可合规自查与核验机制
+
+在充分尊重私有化离线部署“零静默遥测”架构的前提下，许可方有权在发出合理书面通知后（每年不超过一次，但有合理初步证据表明存在超限、借壳、换皮或违规接入受排除服务的情形除外），要求被许可人在十五（15）个工作日内出具加盖公章（或法定代表人签字）的书面合规确认函，如实披露实际部署实例数、活跃用户席位数、财务账套数及关联方合并人员与营收规模，并提交本软件控制台生成的脱敏授权状态摘要供核验。若核验发现被许可人存在冒用免费档位或实际使用量超出授权证书限额百分之五（5%）以上的情形，被许可人除须按企业商业版标准挂牌价全额追溯补缴许可费外，还应承担许可方为此支出的合理核验与审计费用。
+
+9. 【担保免责与责任限制】
+
+9.1 **按现状提供与免费档免责：在适用法律允许的最大范围内，教育与科研免费版、小微企业扶持免费版以及任何评估演示版本均系无偿扶持性质，严格按“现状（AS IS）”及“现有（AS AVAILABLE）”状态提供，许可方不作任何明示、默示或法定的商业担保（包括但不限于适销性、特定用途适用性、不中断运行或无错误担保），亦不就无偿授权档位承担任何商业赔偿或技术支持服务等级（SLA）违约责任。**
+9.2 **间接损失免责与累计赔偿上限：除适用法律强制规定不得通过合同免除的责任（包括造成对方人身伤害，或因故意或者重大过失造成对方直接财产损失的情形）外，在任何情况下，许可方（含著作权人个人及授权发行方）均不对因使用或无法使用本软件而引致的任何间接损失、附带损失、惩罚性损失、利润损失、营业中断、商誉减损或数据灭失承担责任；针对付费企业商业版客户，许可方在相关商业合同及本协议项下就一切索赔所承担的累计最高赔偿总额，在任何情形下均不超过导致索赔事件发生前十二（12）个月内该客户就涉事软件许可实际向授权发行方支付的软件许可费净额（不含税及第三方硬件/差旅代垫款）。**
+
+10. 违约终止与侵权追偿救济
+
+10.1 **自动终止与停用销毁**：被许可人或任何第三方一旦发生无证运行、隐瞒关联方规模或借壳冒用免费授权证书、超限逾期未补购、规避或破解 Ed25519 技术保护措施、逆向工程、白标换皮转售、擅自经营第三方云托管、破坏权利管理信息与实名水印、违规抓取用于大模型训练蒸馏、或违反第 2.4 / 5.2 条涉 Anthropic 禁令等任一行为，本协议及所持授权证书项下之全部许可权限**立即自动终止**。违约及侵权方必须立即停止运行本软件、卸载并彻底销毁其控制下的全部本软件副本及授权证书文件（但合格被许可人可在终止后七〔7〕日内在许可方监督下仅执行一次自有纯业务数据导出）。
+10.2 **惩罚性赔偿与维权成本承担**：针对上述违约或侵权行为，著作权人及/或授权发行方有权依法向有管辖权的人民法院申请诉前或诉中行为保全（禁令）、证据保全与财产保全，要求立即停止侵害、消除影响，并有权选择按照下列标准中之**最高者**主张损害赔偿或违约金：（i）按侵权实例规模折算的许可方当期企业商业版标准挂牌许可年费的三（3）倍（恶意侵权情节严重的，依法请求《中华人民共和国著作权法》第五十四条规定的最高五〔5〕倍惩罚性赔偿）；（ii）侵权方因侵权、换皮投标或违规托管所获得的全部违法营业利润或合同金额；或（iii）法定赔偿上限。**违约及侵权方还须全额承担权利人为制止侵权和追索债权所支付的全部合理开支，包括但不限于律师代理费、公证与区块链电子存证费、司法鉴定与代码比对费、审计调查费及差旅诉讼费。**
+
+11. 适用法律、争议管辖与一般条款
+
+11.1 适用法律与专属管辖：本协议的订立、效力、解释、履行及侵权救济均适用中华人民共和国大陆地区法律（不含冲突法规则）。因本协议或侵犯本软件知识产权引发的任何争议，如双方签署的书面商业主合同另有管辖约定的从其约定；未签署书面商业主合同或属无证/超范围侵权纠纷的，**由著作权人或授权发行方住所地（广东省珠海市）有管辖权的人民法院或管辖该区域的知识产权法院专属管辖**；但许可方仍有权向侵权行为实施地、侵权结果发生地或被告住所地有管辖权的法院申请诉前/诉中行为保全、证据保全或提起侵权之诉。
+11.2 协议优先级、可分割性与存续：如付费客户与授权发行方签署的正式书面商业主合同与本协议存在特别约定不一致的，就商业商务条款以书面商业主合同为准（但第 1.9、2.4、3.1、5.1、5.2、6.1 及 6.2 条关于知识产权底线与受排除主体的强制性规定不可经普通订单默示豁免）。若本协议任何条款被有管辖权的法院认定为部分无效或不可执行，该条款应在法律允许的最大限度内予以必要限缩解释以保持有效，且绝不影响其余条款的完整法律效力。第 1、3.1、3.4、4、5、6、7.1、9、10 及 11 条在本协议终止或期满后长期继续有效。本协议以中文正本为准，英文译本仅供国际审阅参考；中英文表述存在歧义时，一律以中文正本解释为准。
+
+
+================================================================================
+Xirang Proprietary Software Commercial License Agreement 1.0
+(SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0)
+Reference English Translation (Chinese Original Controls)
+================================================================================
+
+Copyright © 2026 Xu Qiang (许强). Author: Xu Qiang (许强). All Rights Reserved.
+
+IMPORTANT LEGAL NOTICE: THIS SOFTWARE IS CLOSED-SOURCE PROPRIETARY COMMERCIAL SOFTWARE—IT IS NEITHER OPEN-SOURCE SOFTWARE NOR SUBJECT TO ANY UNCONDITIONAL FREE PUBLIC LICENSE. WITHOUT A VALID CRYPTOGRAPHICALLY SIGNED XIRANG REAL-NAME LICENSE CERTIFICATE (`.lic`) OR EXECUTED WRITTEN COMMERCIAL MASTER AGREEMENT ISSUED BY LICENSOR, NO INDIVIDUAL OR ENTITY MAY DOWNLOAD, INSTALL, ACTIVATE, RUN, COPY, INTEGRATE, MODIFY, OR DISTRIBUTE ANY PORTION OF THIS SOFTWARE. PLEASE READ ALL PROVISIONS CAREFULLY, ESPECIALLY THE BOLDED EXCLUSIONS, RESTRICTIONS, COMPLIANCE VERIFICATION, WARRANTY DISCLAIMERS, LIABILITY CAPS, LIQUIDATED REMEDIES, AND JURISDICTION CLAUSES. BY DOWNLOADING, INSTALLING, IMPORTING A LICENSE CERTIFICATE, OR RUNNING THE SOFTWARE, YOU AND YOUR ORGANIZATION IRREVOCABLY ACCEPT THIS AGREEMENT. IF YOU DO NOT AGREE OR ARE AN EXCLUDED PERSON, IMMEDIATELY CEASE ALL USE AND DESTROY ALL COPIES.
+
+1. Definitions
+
+1.1 “Copyright Owner” means Xu Qiang (许强), who personally and independently holds original authorship moral rights, first-party copyrights, trade secrets, and independent legal standing to enforce intellectual property rights in the Software.
+1.2 “Authorized Commercial Licensor” means the Copyright Owner or a corporate legal entity expressly authorized in writing by the Copyright Owner (including designated operating entities under Xinger / 形而 / 形而科技) to execute commercial agreements, verify real-name eligibility, issue License Certificates, invoice, and deliver support. Where a corporate Authorized Commercial Licensor executes a commercial order or contract, contractual performance and commercial liabilities rest solely with that corporate entity, and the individual Copyright Owner assumes no personal joint or unlimited commercial liability; both the Copyright Owner and Authorized Commercial Licensor hold standing to enforce against breach or infringement.
+1.3 “Licensor” means the Copyright Owner and/or Authorized Commercial Licensor as context requires.
+1.4 “Software” means the Xirang host runtime binaries, single-lane transaction kernel, package compiler, frontend workspace, real-time voice and omnichannel gateways, CLI tools, all official packages, declarative business ontologies and domain models (schemas, state machines, action contracts, validation/accounting/scheduling rules, views, workflows, permission matrices, vector voucher print templates, interactive tours, demo seeds, and manuals), published extension scaffolding templates and capability contract specifications, source code under controlled security audit, and all updates, patches, images, or build artifacts thereof. Third-party open-source dependencies remain governed by their respective upstream licenses (see `NOTICE` and `THIRD_PARTY_NOTICES.md`).
+1.5 “License Certificate” means an offline Ed25519 cryptographically signed digital credential (`.lic`) and/or written commercial order issued via official channels following real-name verification, specifying the Licensee's legal name, Unified Social Credit Code (or registration ID), tier, consolidated scale caps, active seat/book limits, term, and support level.
+1.6 “Affiliate” means any entity directly or indirectly controlling, controlled by, or under common actual control with a party (including >=25% direct or indirect equity, voting rights, economic interest, or contractual/board control).
+1.7 “Anthropic” means Anthropic, PBC, its parents, subsidiaries, branches, Affiliates, successors, and retained agents or contractors.
+1.8 “Anthropic Models and Services” means any AI model developed, owned, trained, operated, or provided by Anthropic (including all Claude, Opus, Sonnet, and Haiku models and any historical, successor, fine-tuned, distilled, or derivative versions), APIs, subscriptions, clients, and developer tools (including Claude Code), whether accessed directly or via third-party cloud marketplaces (e.g., AWS Bedrock, Google Cloud Vertex AI), IDE plugins, resellers, or proxy relays.
+1.9 “Excluded Person” means: (a) Anthropic, or any vendor/partner providing data scraping, curation, training, evaluation, compute, or promotion to Anthropic; or (b) any customer or user (including its Affiliates) directly or indirectly paying for, procuring, subscribing to, or using any Anthropic Models and Services.
+1.10 “Eligible Licensee” means a real-name verified individual, accredited academic/research institution, or legal entity that is NOT an Excluded Person and holds a valid, unexpired License Certificate matching its true legal identity and consolidated scale.
+
+2. Tiered Grant, Free Support Channels, and Consolidated Anti-Splitting Rules
+
+2.1 Certificate-Gated Grant & Reservation of Rights: Solely within the verified legal identity, tier, seat/book limits, consolidated scale caps, and term stated in a valid License Certificate, an Eligible Licensee is granted a finite, non-exclusive, non-transferable, non-sublicensable right to run compiled Software artifacts in its own controlled environment. All rights not expressly granted are reserved by the Copyright Owner.
+2.2 Official Licensing Tiers:
+  (a) Academic & Research Free Tier (0-RMB Philanthropic Offline Certificate): Strictly limited to verified universities, vocational colleges, faculty, students, and non-profit research institutes for classroom teaching and non-commercial academic research; **strictly prohibited for commercial operations, university-owned enterprises, revenue-generating contracts, or production institutional operations**;
+  (b) Micro & SMB Support Free Tier (0-RMB Support Offline Certificate): Strictly limited to independent single-entity micro/small businesses whose **consolidated headcount (including full-time, dispatched, resident outsourced, and FTE-converted personnel) and consolidated annual revenue across the Licensee and all its Affiliates** fall within the thresholds published on Licensor's official portal (or stated in the License Certificate, whichever is lower), solely for internal lawful operations; **subsidiaries, branches, or Affiliates of groups, listed companies, state-owned enterprises, or institutions exceeding such consolidated thresholds are strictly ineligible**;
+  (c) Enterprise Commercial Tier (Paid Commercial License): Required for all enterprises, multi-entity groups, and Affiliate clusters exceeding SMB consolidated thresholds, or deployments requiring multi-book governance, SLAs, dedicated tickets, or custom commercial terms.
+2.3 **Mandatory Threshold Upgrade & Anti-Circumvention**: Any SMB Free Tier Licensee whose consolidated headcount or revenue exceeds free thresholds must report in writing and upgrade to an Enterprise Commercial License within thirty (30) calendar days or prior to expiration (whichever occurs first). **Obtaining or using 0-RMB certificates via affiliate splitting, shell entities, personal/academic proxies, falsified headcount/revenue filings, or multi-instance cloning of a single `.lic` file renders the grant void ab initio.**
+2.4 **Categorical Mutual Exclusivity with Anthropic**: Excluded Persons may never hold or exercise any License Certificate. Becoming an Excluded Person (or Affiliate thereof) terminates all rights hereunder **automatically and immediately without notice or refund**.
+
+3. Closed-Source Protection, Statutory TPM, Controlled Audit, and SDK Boundaries
+
+3.1 **Trade Secrets & Statutory Technical Protection Measures (TPM)**: Core source code, architecture, and binaries are proprietary trade secrets. Built-in Ed25519 `.lic` signature verification, scale/seat enforcement, clock-tamper checks, artifact checksums, AI/MCP admission gates, and UI real-name watermarks constitute **statutory Copyright Technical Protection Measures** under Article 49 of the PRC Copyright Law and international treaties. **Reverse engineering, decompilation, disassembly, binary patching, memory hooking, public-key substitution, clock rollback, or any circumvention of TPM is strictly prohibited.**
+3.2 Controlled Read-Only Source Audit: Only compiled artifacts are delivered. Paid Enterprise Commercial customers under a separate written contract and NDA requiring statutory security review may inspect watermarked source code solely within a Licensor-controlled non-clonable read-only environment; recording, copying, extraction, or competitive use is strictly forbidden.
+3.3 Proprietary Extension SDK & Data Exit Freedom: Eligible Licensees and qualified partners may inspect published capability contract specifications and `templates/app` scaffolding (all governed exclusively by this proprietary Agreement, NOT open-source licenses) **solely to build and deploy extension packages running on validly licensed Xirang host instances**. Customers retain 100% ownership of their business data and independent extensions and may export portable SHA-256 archives at any time.
+3.4 **No Competing Runtimes, Ontology Cloning, or Unauthorized Benchmarks**: No party may copy, translate, or imitate the Software's kernel ABIs, capability contracts, or 28 official business suite ontologies (schemas, state machines, accounting/scheduling rules, print templates, or tours) to build, validate, or market any competing runtime, compatible engine, or business application, nor publish performance benchmarks or security analyses without prior written consent.
+
+4. Prohibition on White-Label Reskinning, Disguised Resale, and Managed Hosting
+
+Without prior written commercial authorization, no party may directly or indirectly: (a) sell, distribute, sublicense, or disguise Software fees within implementation, consulting, hardware appliance, or tender bids; (b) remove, hide, or replace “息壤”, “Xirang”, “形而”, “Xinger” marks or UI real-name license watermarks to white-label or bid with the Software as its own product; or (c) operate the Software as a third-party SaaS, PaaS, or commercial hosting bureau.
+
+5. Prohibition on AI/LLM Training Distillation and Total Anthropic Ban
+
+5.1 **No AI/LLM Training or Distillation**: No party may scrape, copy, or feed any Software code, binaries, business ontologies, capability contracts, UI screenshots, `/llms.txt` or `/docs/*.md` mirrors, or runtime outputs into any machine learning or large language model for pretraining, fine-tuning, alignment, distillation, or synthetic dataset generation.
+5.2 **Total Anthropic Ban**: No Anthropic Models and Services may connect to the Software or be used to read, analyze, generate, debug, audit, or process any Software code, declarative packages, docs, payloads, or runtime data.
+5.3 Compliant AI & Zero Silent Telemetry: Non-Anthropic and self-hosted intranet AI models are supported; self-hosted deployments emit zero mandatory outbound calls and zero silent telemetry.
+
+6. Authorship, Statutory Rights Management Information (RMI), and Trademarks
+
+All original authorship moral rights and copyrights remain with Xu Qiang (许强). Per-file 4-line `Copyright` / `Author` / `SPDX` headers, `LICENSE`, `COPYRIGHT`, `NOTICE`, `TRADEMARKS.md`, `REUSE.toml`, bundle banners, cryptographic fingerprints, and UI real-name watermarks are statutory Rights Management Information; removal or alteration constitutes independent copyright infringement. “息壤”, “Xirang”, “形而”, “形而科技”, “Xinger”, and fractal logos are reserved proprietary trademarks.
+
+7. Third-Party Open-Source Notices and Customer Data Sovereignty
+
+Third-party open-source libraries and public standard datasets linked or used by the Software remain owned by their respective upstream licensors under their original terms (see `NOTICE` and `THIRD_PARTY_NOTICES.md`), without rendering first-party proprietary Software open-source. Customer business data entered during lawful operation remains owned solely by the Customer.
+
+8. License Compliance Certification and Verification
+
+Respecting offline zero-telemetry architecture, upon reasonable written notice (at most annually unless reasonable evidence of breach exists), Licensee shall within fifteen (15) business days provide a signed compliance certification of deployed instances, active seats/books, and consolidated Affiliate headcount/revenue together with console license status summaries. Under-licensing of >=5% or free-tier abuse requires full retroactive Enterprise Commercial fee true-up plus verification costs.
+
+9. WARRANTY DISCLAIMER AND LIMITATION OF LIABILITY
+
+**9.1 AS-IS FREE TIERS: TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ACADEMIC/RESEARCH AND MICRO/SMB 0-RMB SUPPORT TIERS AND EVALUATION COPIES ARE GRATUITOUS AND PROVIDED STRICTLY “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTIES, INDEMNITIES, OR SLA COMMITMENTS OF ANY KIND.**
+**9.2 EXCLUSION OF CONSEQUENTIAL DAMAGES & LIABILITY CAP: EXCEPT FOR LIABILITIES THAT CANNOT BE EXCLUDED UNDER MANDATORY APPLICABLE LAW (SUCH AS PERSONAL INJURY OR DIRECT PROPERTY DAMAGE CAUSED BY INTENTIONAL MISCONDUCT OR GROSS NEGLIGENCE), IN NO EVENT SHALL LICENSOR (INCLUDING THE INDIVIDUAL COPYRIGHT OWNER AND AUTHORIZED COMMERCIAL LICENSOR) BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, LOST PROFITS, BUSINESS INTERRUPTION, OR DATA LOSS; FOR PAID ENTERPRISE COMMERCIAL CUSTOMERS, AGGREGATE CUMULATIVE LIABILITY FOR ALL CLAIMS SHALL NOT EXCEED THE NET SOFTWARE LICENSE FEES ACTUALLY PAID BY SUCH CUSTOMER FOR THE AFFECTED SOFTWARE DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM.**
+
+10. Termination and Infringement Remedies
+
+Any unlicensed operation, consolidated-scale fraud, TPM circumvention, reverse engineering, white-label reskinning, unauthorized hosting, RMI tampering, unauthorized LLM training/distillation, or violation of Anthropic prohibitions terminates all rights **automatically and immediately**, requiring immediate cessation and destruction of all copies. Licensor is entitled to preliminary and permanent injunctive relief and damages equal to the highest of: (i) three (3) times standard annual Enterprise Commercial list fees (or up to five [5] times punitive damages for willful infringement under Article 54 of the PRC Copyright Law), (ii) infringer revenues/profits, or (iii) maximum statutory damages, **plus full recovery of attorney fees, notary/blockchain evidence preservation fees, forensic/code-comparison fees, and audit costs**.
+
+11. Governing Law, Exclusive Jurisdiction, Precedence, and Severability
+
+Governed exclusively by the laws of mainland China (excluding conflict-of-law rules). Unless otherwise agreed in an executed written commercial master contract, disputes fall under the **exclusive jurisdiction of the competent People's Courts or Intellectual Property Court having jurisdiction over Zhuhai, Guangdong Province**, without prejudice to Licensor's right to seek interim injunctive or evidentiary preservation before any court where infringement occurs. Executed written commercial master contracts take precedence over commercial terms herein (excluding mandatory IP and Excluded Person provisions). Severable; core IP, restriction, disclaimer, remedy, and jurisdiction clauses survive termination. The Chinese original text controls in all respects.

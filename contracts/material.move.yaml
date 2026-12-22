@@ -1,0 +1,25 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: material.move
+major: 1
+title: Automated material transport
+actions:
+  - name: request
+    title: Request automated transport
+    payload:
+      - {name: work, label: Work reference, type: text, required: true}
+      - {name: carrier, label: Carrier code, type: text, required: true}
+      - {name: fromzone, label: Origin zone, type: text, required: true}
+      - {name: tozone, label: Destination zone, type: text, required: true}
+reads: [moves]
+readSchemas:
+  moves:
+    - {name: work, description: Work reference, type: string, required: true}
+    - {name: carrier, description: Carrier code, type: string, required: true}
+    - {name: fromzone, description: Origin zone, type: string, required: true}
+    - {name: tozone, description: Destination zone, type: string, required: true}
+    - {name: agv, description: Assigned AGV, type: string}
+    - {name: receipt, description: RCS task receipt, type: string}
+    - {name: state, description: State, type: string, required: true}

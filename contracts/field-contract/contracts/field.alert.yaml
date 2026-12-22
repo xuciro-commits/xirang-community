@@ -1,0 +1,25 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+name: field.alert
+major: 1
+title: Field incident reporting
+actions:
+  - name: report
+    title: Report a field incident
+    payload:
+      - {name: binding, label: Instrument assignment, type: text, required: true}
+      - {name: job, label: Measurement, type: text}
+      - {name: reason, label: Incident reason, type: text, required: true}
+      - {name: occurred, label: Observed at, type: datetime, required: true}
+  - name: restore
+    title: Confirm connection recovery
+    payload:
+      - {name: binding, label: Instrument assignment, ref: field.binding, type: string, required: true}
+reads: [reviews]
+readSchemas:
+  reviews:
+    - {name: work, description: Work reference, type: string}
+    - {name: repeated, description: Reweighed mass, type: quantity}
+    - {name: state, description: State, type: string, required: true}

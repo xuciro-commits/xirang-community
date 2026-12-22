@@ -1,0 +1,30 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: messaging-contract
+version: 0.1.0
+title: Outbound messaging contract
+namespace: messagingcontract
+description: Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.
+listing:
+  industries:
+  - general
+  domains:
+  - operations
+  keywords:
+  - messaging
+  - email
+  - sms
+  - notification
+  - contract
+  stage: preview
+  source:
+    ecosystem: Xirang
+    app: messaging
+    relation: original
+roots:
+- app: build
+  kind: contract
+  name: message.send
+artifact: messaging-contract.json
