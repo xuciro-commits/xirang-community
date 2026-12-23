@@ -38,5 +38,5 @@ optionalContracts:
   - measure.mass/1
 artifact:
   filename: manufacturing.json
-  sha256: e0333d1150ec64e5c02de506d0b89c91e0ee352ee21862c6f7deb5f90565c84b
+  sha256: 7d47a77428ee86024e4c6e20f90c9b41456a533bd8af5332c0e908bf855b068f
   delivery: enterprise_bundle

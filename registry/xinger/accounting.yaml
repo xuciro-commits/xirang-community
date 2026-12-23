@@ -32,5 +32,5 @@ optionalContracts:
   - stock.close/1
 artifact:
   filename: accounting.json
-  sha256: df43f0f3ff2f64020e1ed517b112672eca054ff68eaa2d4cced33794d98eb740
+  sha256: aad6e5cfe5b67331c005f3f0b2aec17d5b2f9519a6a5b2fdda10ce2bbd24f323
   delivery: enterprise_bundle

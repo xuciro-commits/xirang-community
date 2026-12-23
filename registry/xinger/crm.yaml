@@ -32,5 +32,5 @@ optionalContracts:
   - message.send/1
 artifact:
   filename: crm.json
-  sha256: 2027a5434161fd556f87b5cefb06d7fe6e07d047a27912eb7acd35bfdc310c92
+  sha256: 491da4f9913630410c3a4abef3336ae32250ba2603f6f8c8c0186a19c0a57479
   delivery: enterprise_bundle

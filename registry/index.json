@@ -233,7 +233,7 @@
       ],
       "artifact": {
         "filename": "accounting.json",
-        "sha256": "df43f0f3ff2f64020e1ed517b112672eca054ff68eaa2d4cced33794d98eb740",
+        "sha256": "aad6e5cfe5b67331c005f3f0b2aec17d5b2f9519a6a5b2fdda10ce2bbd24f323",
         "delivery": "enterprise_bundle"
       },
       "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
@@ -273,7 +273,7 @@
       ],
       "artifact": {
         "filename": "crm.json",
-        "sha256": "2027a5434161fd556f87b5cefb06d7fe6e07d047a27912eb7acd35bfdc310c92",
+        "sha256": "491da4f9913630410c3a4abef3336ae32250ba2603f6f8c8c0186a19c0a57479",
         "delivery": "enterprise_bundle"
       },
       "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
@@ -308,7 +308,7 @@
       ],
       "artifact": {
         "filename": "discrete-manufacturing.json",
-        "sha256": "36522c6b0767a7eaab01615e6a6f8852ccdb2be3e8e9cb331abfa954156b0e66",
+        "sha256": "856738f57f553212b99a9b6dc273ed07c534a751994f684a2d672cfd13a63f59",
         "delivery": "enterprise_bundle"
       },
       "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
@@ -347,7 +347,7 @@
       ],
       "artifact": {
         "filename": "evoucher.json",
-        "sha256": "dda8b56398a4eb76182b8d4069a9830d844c7e5f4b7bf398d5887e8a1b599266",
+        "sha256": "a45d89c0cda39b95b894741ffe25c69e6a9b0ddbfaf11bb780b16b3b3d462c8b",
         "delivery": "enterprise_bundle"
       },
       "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
@@ -393,7 +393,7 @@
       ],
       "artifact": {
         "filename": "manufacturing.json",
-        "sha256": "e0333d1150ec64e5c02de506d0b89c91e0ee352ee21862c6f7deb5f90565c84b",
+        "sha256": "7d47a77428ee86024e4c6e20f90c9b41456a533bd8af5332c0e908bf855b068f",
         "delivery": "enterprise_bundle"
       },
       "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"

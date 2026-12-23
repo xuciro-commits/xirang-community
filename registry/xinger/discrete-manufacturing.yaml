@@ -27,5 +27,5 @@ optionalContracts:
   - station.pass/1
 artifact:
   filename: discrete-manufacturing.json
-  sha256: 36522c6b0767a7eaab01615e6a6f8852ccdb2be3e8e9cb331abfa954156b0e66
+  sha256: 856738f57f553212b99a9b6dc273ed07c534a751994f684a2d672cfd13a63f59
   delivery: enterprise_bundle

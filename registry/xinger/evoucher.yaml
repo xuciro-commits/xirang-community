@@ -31,5 +31,5 @@ optionalContracts:
   - gl.post/2
 artifact:
   filename: evoucher.json
-  sha256: dda8b56398a4eb76182b8d4069a9830d844c7e5f4b7bf398d5887e8a1b599266
+  sha256: a45d89c0cda39b95b894741ffe25c69e6a9b0ddbfaf11bb780b16b3b3d462c8b
   delivery: enterprise_bundle
