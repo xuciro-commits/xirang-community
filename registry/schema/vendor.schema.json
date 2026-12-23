@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xuciro-commits/xirang-community/registry/schema/vendor.schema.json",
+  "title": "Xirang Registry Vendor Identity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "vendorId",
+    "displayName",
+    "legalEntity",
+    "tier",
+    "status",
+    "publicKeyEd25519",
+    "keyFingerprint",
+    "homepage"
+  ],
+  "properties": {
+    "schema": {
+      "const": "xirang.registry-vendor/1"
+    },
+    "vendorId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,39}$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 2
+    },
+    "legalEntity": {
+      "type": "string",
+      "minLength": 2
+    },
+    "tier": {
+      "enum": [
+        "official",
+        "verified_isv",
+        "community"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "suspended",
+        "revoked"
+      ]
+    },
+    "publicKeyEd25519": {
+      "type": "string",
+      "minLength": 42,
+      "maxLength": 48
+    },
+    "keyFingerprint": {
+      "type": "string",
+      "pattern": "^ed25519:sha256:[0-9a-f]{32}$"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "supportEmail": {
+      "type": "string"
+    }
+  }
+}

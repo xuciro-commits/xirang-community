@@ -1,0 +1,19 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+"Lead Inbox": 线索收件箱
+Pipeline: 线索跟进
+Lead: 客户线索
+Leads: 客户线索列表
+"Lead title": 线索标题
+Company: 客户企业
+Contact: 联系人与电话
+Stage: 跟进阶段
+New: 新线索
+Contacted: 已触达
+Qualified: 已确认意向
+"Follow-up notes": 跟进纪要
+"Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.": 基于 lead-contract 契约构建的轻量级客户线索登记与跟进台账（零横向套件耦合）。
+user: 销售顾问
+manager: 销售主管

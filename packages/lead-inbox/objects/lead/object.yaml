@@ -1,0 +1,30 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+display: title
+icon: identification
+naming: LEAD-{year}-{n:5}
+fields:
+  - {name: title, title: Lead title, type: text, sourceType: user-input, required: true, search: true}
+  - {name: company, title: Company, type: text, sourceType: user-input, required: true, search: true}
+  - {name: contact, title: Contact, type: text, sourceType: user-input, required: true}
+  - {name: stage, title: Stage, type: choice, required: true, default: "new", choices: "new:New,contacted:Contacted,qualified:Qualified"}
+  - {name: notes, title: Follow-up notes, type: longtext, sourceType: user-input}
+access:
+  - {role: user, read: team, create: true, edit: true}
+  - {role: manager, read: all, create: true, edit: true, archive: true}
+name: lead
+namespace: leadinbox
+plural: Leads
+title: Lead
+type: leadinbox.lead
+view:
+  columns: [title, company, stage, contact]
+  filters: []
+  group: stage
+  lanes: ""
+  layout: table
+  search: ""
+  sort: [{direction: ascending, sortKey: title}]
+  version: 1

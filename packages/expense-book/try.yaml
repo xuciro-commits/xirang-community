@@ -1,0 +1,16 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+roles: {expensebook: manager}
+steps:
+  - do: expensebook.entry.create
+    on: expensebook.entry/E1
+    with:
+      title: 华东客户现场交付差旅费
+      category: travel
+      amount: 1280
+      notes: 高铁往返车票两张，已核验电子行程单
+    expect:
+      title: 华东客户现场交付差旅费
+      category: travel

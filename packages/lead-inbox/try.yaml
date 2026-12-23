@@ -1,0 +1,18 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+roles: {leadinbox: manager}
+steps:
+  - do: leadinbox.lead.create
+    on: leadinbox.lead/L1
+    with:
+      title: 精密制造车间数字化改造咨询
+      company: 星河智造科技（苏州）有限公司
+      contact: 张工 0512-68880001
+      stage: qualified
+      notes: 官网表单预约演示，重点关注离散排产与电子会计凭证闭环
+    expect:
+      title: 精密制造车间数字化改造咨询
+      company: 星河智造科技（苏州）有限公司
+      stage: qualified

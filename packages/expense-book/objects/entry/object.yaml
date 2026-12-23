@@ -1,0 +1,29 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+display: title
+icon: banknotes
+naming: EXP-{year}-{n:5}
+fields:
+  - {name: title, title: Subject, type: text, sourceType: user-input, required: true, search: true}
+  - {name: category, title: Category, type: choice, required: true, default: "travel", choices: "travel:Travel,office:Office,cloud:Software,hospitality:Hospitality"}
+  - {name: amount, title: Amount, type: decimal, required: true, default: "0"}
+  - {name: notes, title: Notes, type: longtext, sourceType: user-input}
+access:
+  - {role: user, read: team, create: true, edit: true}
+  - {role: manager, read: all, create: true, edit: true, archive: true}
+name: entry
+namespace: expensebook
+plural: Expense entries
+title: Expense entry
+type: expensebook.entry
+view:
+  columns: [title, category, amount]
+  filters: []
+  group: category
+  lanes: ""
+  layout: table
+  search: ""
+  sort: [{direction: ascending, sortKey: title}]
+  version: 1

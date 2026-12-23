@@ -1,0 +1,30 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: expense-book
+version: 0.1.0
+minXirangVersion: "0.6.0"
+title: Expense Book
+namespace: expensebook
+description: Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.
+listing:
+  icon: banknotes
+  industries: [general]
+  domains: [accounting, operations]
+  keywords: [expense, reimbursement, ledger, finance-starter]
+  stage: preview
+  source:
+    ecosystem: xirang-community
+    app: expense-book
+    relation: original
+roots:
+  - app: build
+    kind: app
+    name: expensebook
+requires:
+  - gl-contract@^0.1.3
+contracts:
+  optional:
+    - gl.post/2
+artifact: expense-book.json

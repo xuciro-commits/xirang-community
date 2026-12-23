@@ -1,0 +1,35 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-listing/1
+id: evoucher
+vendor: xinger
+version: 0.2.1
+minXirangVersion: 0.6.0
+title: Electronic Vouchers
+titleZh: 法定电子会计凭证与数电票归档套件
+summary: 支持财政部十类法定电子凭证与海关跨境票据采集、SM2/SM3 验签防重台账、增值税与关税拆分、gl.post/2 规则入账及 DA/T 94 XBRL 封包归档。
+distribution: host_entitled
+pricing: commercial_tiered
+entitlementTokens:
+  - evoucher
+  - suite:finance
+  - suite:enterprise-all
+  - "*"
+domains:
+  - accounting
+industries:
+  - general
+  - manufacturing
+  - distribution
+requires:
+  - corporate@^0.1.0
+  - party@^0.2.4
+  - gl-contract@^0.1.2
+optionalContracts:
+  - gl.post/2
+artifact:
+  filename: evoucher.json
+  sha256: dda8b56398a4eb76182b8d4069a9830d844c7e5f4b7bf398d5887e8a1b599266
+  delivery: enterprise_bundle

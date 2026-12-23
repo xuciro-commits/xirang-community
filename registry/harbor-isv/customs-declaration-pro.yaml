@@ -1,0 +1,33 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-listing/1
+id: customs-declaration-pro
+vendor: harbor-isv
+version: 1.2.0
+minXirangVersion: 0.6.0
+title: Customs Declaration Pro
+titleZh: 跨境关务报关单与退税核注专业版
+summary: 第三方 ISV 商业扩展包示例：覆盖进出口报关草单核对、保税手册核注清单与出口退税联查；通过 gl-contract 与 stock-contract 解耦联动，凭客户统一社会信用代码绑定的 .plic 激活券离线验签启用。
+distribution: vendor_plic
+pricing: paid
+domains:
+  - trade
+  - accounting
+industries:
+  - manufacturing
+  - distribution
+requires:
+  - corporate@^0.1.0
+  - party@^0.2.4
+  - item-master@^0.1.5
+  - stock-contract@^0.1.3
+  - gl-contract@^0.1.3
+optionalContracts:
+  - gl.post/2
+  - stock.post/1
+artifact:
+  filename: customs-declaration-pro.json
+  sha256: 8b9d5432e58e2b27d037a89941628b921b91e7bc6c0b9a9c28102d123691f7a1
+  delivery: vendor_portal

@@ -1,0 +1,30 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+id: lead-inbox
+version: 0.1.0
+minXirangVersion: "0.6.0"
+title: Lead Inbox
+namespace: leadinbox
+description: Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.
+listing:
+  icon: identification
+  industries: [general]
+  domains: [sales]
+  keywords: [lead, inbox, customer, follow-up, crm-starter]
+  stage: preview
+  source:
+    ecosystem: xirang-community
+    app: lead-inbox
+    relation: original
+roots:
+  - app: build
+    kind: app
+    name: leadinbox
+requires:
+  - lead-contract@^0.1.0
+contracts:
+  optional:
+    - lead.intake/1
+artifact: lead-inbox.json

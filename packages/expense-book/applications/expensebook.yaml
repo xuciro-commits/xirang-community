@@ -1,0 +1,17 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+icon: banknotes
+name: expensebook
+title: Expense Book
+pages:
+  - expensebook.entry
+groups:
+  - title: Ledger
+    pages:
+      - expensebook.entry
+resources:
+  - app: build
+    kind: object
+    name: expensebook.entry

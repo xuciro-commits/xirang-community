@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "package": "call",
+  "version": "0.1.0",
+  "requires": [],
+  "artifact": "sha256:aa55c8403db5b3acb1fab25978818e538e301722155994989b32dffc6c30f615",
+  "assets": {
+    "contract/call": {
+      "digest": "sha256:bcb0c880bef3b7a09a9d37784fd43a90069bbc8720ceda61596efa1779dbf6b9",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    }
+  }
+}

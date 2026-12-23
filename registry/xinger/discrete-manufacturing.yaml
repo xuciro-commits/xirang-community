@@ -1,0 +1,31 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-listing/1
+id: discrete-manufacturing
+vendor: xinger
+version: 0.2.2
+minXirangVersion: 0.6.0
+title: Discrete Manufacturing
+titleZh: 精密离散制造有限产能排产套件
+summary: 提供高精度十进制 BOM、有限产能排产甘特画布、求解器合批建议及在途工单受控工艺升级。
+distribution: host_entitled
+pricing: commercial_tiered
+entitlementTokens:
+  - discrete-manufacturing
+  - suite:manufacturing
+  - suite:enterprise-all
+  - "*"
+domains:
+  - production
+industries:
+  - manufacturing
+requires:
+  - field-contract@^0.1.3
+optionalContracts:
+  - station.pass/1
+artifact:
+  filename: discrete-manufacturing.json
+  sha256: 36522c6b0767a7eaab01615e6a6f8852ccdb2be3e8e9cb331abfa954156b0e66
+  delivery: enterprise_bundle

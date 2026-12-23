@@ -1,0 +1,19 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+"Expense Book": 费用流水账
+Ledger: 费用台账
+"Expense entry": 费用流水
+"Expense entries": 费用流水列表
+Subject: 费用摘要
+Category: 费用类别
+Travel: 差旅交通
+Office: 办公行政
+Software: 云服务与软件
+Hospitality: 业务招待
+Amount: 金额（元）
+Notes: 备注凭据
+"Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.": 基于 gl-contract 契约构建的轻量级团队费用报销与日常支出流水台账（零横向套件耦合）。
+user: 经办人
+manager: 财务主管

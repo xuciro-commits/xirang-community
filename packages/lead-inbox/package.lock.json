@@ -1,0 +1,32 @@
+{
+  "format": 2,
+  "package": "lead-inbox",
+  "version": "0.1.0",
+  "requires": [
+    "lead-contract@^0.1.0"
+  ],
+  "artifact": "sha256:0e30fe353304623ca35575cf64313dd7b840c49ae355f1d8147bd52b3a308ed2",
+  "assets": {
+    "app/leadinbox": {
+      "digest": "sha256:b7a750429b9851f7064cdcf93f59f7b75d7447f42bf961d1ea4a3c2352997a73",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "object/leadinbox.lead": {
+      "digest": "sha256:36866a8abd0cb10db6f25f2b180d12886a259ac7f265cd00d87bd21b70339743",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.6033afbe38ba1bd50809107fc07b2d06f19795e191624d1e0d82c5343f87ecbe",
+          "family": 1
+        }
+      ]
+    },
+    "page/leadinbox.lead": {
+      "digest": "sha256:4494d7abae8ca333fc5175f44de5aabf8c0be8a7356210292d3cff111d059b9d",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    }
+  }
+}

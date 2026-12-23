@@ -1,0 +1,402 @@
+{
+  "schema": "xirang.community-index/1",
+  "vendors": [
+    {
+      "vendorId": "harbor-isv",
+      "displayName": "海港跨境关务软件 (Harbor Trade ISV)",
+      "legalEntity": "海港跨境软件技术（上海）有限公司",
+      "tier": "verified_isv",
+      "status": "active",
+      "publicKeyEd25519": "gbZyDeRQLjfdlJkY_BTxX1XTNnsUYq-9ZlZyXpHMPmQ",
+      "keyFingerprint": "ed25519:sha256:03bd8471c62dfa87164253a7b2628230",
+      "homepage": "https://github.com/xuciro-commits/xirang-community/tree/main/registry/harbor-isv"
+    },
+    {
+      "vendorId": "xinger",
+      "displayName": "形而科技 (Xinger)",
+      "legalEntity": "许强 (Xu Qiang) / 形而科技 (Xinger)",
+      "tier": "official",
+      "status": "active",
+      "publicKeyEd25519": "AKoVT5fy2CbC5OfaHkLcXBjmnv4w0qtJo7lJHjI7NPQ",
+      "keyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd",
+      "homepage": "https://github.com/xuciro-commits/xirang-releases"
+    }
+  ],
+  "communityPackages": [
+    {
+      "id": "call",
+      "kind": "contract",
+      "version": "0.1.0",
+      "title": "Phone calls",
+      "description": "The phone call capability, contract call/1. Apps that place calls declare uses call/1#dial on an action;",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [],
+      "path": "packages/call"
+    },
+    {
+      "id": "expense-book",
+      "kind": "application",
+      "version": "0.1.0",
+      "title": "Expense Book",
+      "description": "Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [
+        "gl-contract@^0.1.3"
+      ],
+      "path": "packages/expense-book"
+    },
+    {
+      "id": "field-contract",
+      "kind": "contract",
+      "version": "0.1.3",
+      "title": "Field contracts",
+      "description": "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [],
+      "path": "packages/field-contract"
+    },
+    {
+      "id": "gl-contract",
+      "kind": "contract",
+      "version": "0.1.3",
+      "title": "General ledger contract",
+      "description": "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [],
+      "path": "packages/gl-contract"
+    },
+    {
+      "id": "lead-contract",
+      "kind": "contract",
+      "version": "0.1.0",
+      "title": "Lead Intake Contract",
+      "description": "Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [],
+      "path": "packages/lead-contract"
+    },
+    {
+      "id": "lead-inbox",
+      "kind": "application",
+      "version": "0.1.0",
+      "title": "Lead Inbox",
+      "description": "Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [
+        "lead-contract@^0.1.0"
+      ],
+      "path": "packages/lead-inbox"
+    },
+    {
+      "id": "messaging-contract",
+      "kind": "contract",
+      "version": "0.1.0",
+      "title": "Outbound messaging contract",
+      "description": "Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [],
+      "path": "packages/messaging-contract"
+    },
+    {
+      "id": "plan-contract",
+      "kind": "contract",
+      "version": "0.1.1",
+      "title": "Planning contracts",
+      "description": "Cross-package demand planning, scheduled supply reads, and purchase requisition intake contracts.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [
+        "item-master@^0.1.2"
+      ],
+      "path": "packages/plan-contract"
+    },
+    {
+      "id": "stock-contract",
+      "kind": "contract",
+      "version": "0.1.3",
+      "title": "Inventory contract",
+      "description": "Stock posting, reversal, reservation and period close contracts stock.post/1, stock.reserve/1, stock.close/1 and stock.balance/1.",
+      "distribution": "community_source",
+      "pricing": "free",
+      "requires": [],
+      "path": "packages/stock-contract"
+    }
+  ],
+  "marketplaceListings": [
+    {
+      "id": "customs-declaration-pro",
+      "vendor": "harbor-isv",
+      "version": "1.2.0",
+      "minXirangVersion": "0.6.0",
+      "title": "Customs Declaration Pro",
+      "titleZh": "跨境关务报关单与退税核注专业版",
+      "summary": "第三方 ISV 商业扩展包示例：覆盖进出口报关草单核对、保税手册核注清单与出口退税联查；通过 gl-contract 与 stock-contract 解耦联动，凭客户统一社会信用代码绑定的 .plic 激活券离线验签启用。",
+      "distribution": "vendor_plic",
+      "pricing": "paid",
+      "entitlementTokens": [],
+      "domains": [
+        "trade",
+        "accounting"
+      ],
+      "industries": [
+        "manufacturing",
+        "distribution"
+      ],
+      "requires": [
+        "corporate@^0.1.0",
+        "party@^0.2.4",
+        "item-master@^0.1.5",
+        "stock-contract@^0.1.3",
+        "gl-contract@^0.1.3"
+      ],
+      "optionalContracts": [
+        "gl.post/2",
+        "stock.post/1"
+      ],
+      "artifact": {
+        "filename": "customs-declaration-pro.json",
+        "sha256": "8b9d5432e58e2b27d037a89941628b921b91e7bc6c0b9a9c28102d123691f7a1",
+        "delivery": "vendor_portal"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:03bd8471c62dfa87164253a7b2628230"
+    },
+    {
+      "id": "hs-tariff-lookup",
+      "vendor": "harbor-isv",
+      "version": "0.4.0",
+      "minXirangVersion": "0.6.0",
+      "title": "HS Tariff Lookup",
+      "titleZh": "海关商品编码与税率速查工具包",
+      "summary": "第三方 ISV 免费生态工具包示例：提供进出口 HS 编码申报要素、最惠国税率与监管条件离线速查，仅依赖物料与计量单位主数据。",
+      "distribution": "vendor_free",
+      "pricing": "free",
+      "entitlementTokens": [],
+      "domains": [
+        "trade"
+      ],
+      "industries": [
+        "general",
+        "manufacturing",
+        "distribution"
+      ],
+      "requires": [
+        "item-master@^0.1.5",
+        "uom@^0.1.6"
+      ],
+      "optionalContracts": [],
+      "artifact": {
+        "filename": "hs-tariff-lookup.json",
+        "sha256": "4f21968f7f563e79b2a19d55a6108b22e3c1b29947c5d26f8a6e2d0e7b8a31c4",
+        "delivery": "public_release"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:03bd8471c62dfa87164253a7b2628230"
+    },
+    {
+      "id": "accounting",
+      "vendor": "xinger",
+      "version": "0.6.12",
+      "minXirangVersion": "0.6.0",
+      "title": "Accounting",
+      "titleZh": "企业多准则总账与往来核算套件",
+      "summary": "支持 CAS / IFRS / US GAAP 多会计准则与多币种总账、应收应付双轨未清项、五模式核销清算、六账龄分桶、汇兑损益重估与法定封账归档。",
+      "distribution": "host_entitled",
+      "pricing": "commercial_tiered",
+      "entitlementTokens": [
+        "accounting",
+        "suite:finance",
+        "suite:enterprise-all",
+        "*"
+      ],
+      "domains": [
+        "accounting"
+      ],
+      "industries": [
+        "general",
+        "manufacturing",
+        "distribution"
+      ],
+      "requires": [
+        "corporate@^0.1.0",
+        "stock-contract@^0.1.3",
+        "gl-contract@^0.1.3"
+      ],
+      "optionalContracts": [
+        "stock.balance/1",
+        "stock.close/1"
+      ],
+      "artifact": {
+        "filename": "accounting.json",
+        "sha256": "df43f0f3ff2f64020e1ed517b112672eca054ff68eaa2d4cced33794d98eb740",
+        "delivery": "enterprise_bundle"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
+    },
+    {
+      "id": "crm",
+      "vendor": "xinger",
+      "version": "0.5.8",
+      "minXirangVersion": "0.6.0",
+      "title": "CRM",
+      "titleZh": "全链路客户关系与商机预测套件",
+      "summary": "覆盖响应时效线索池、强制下一步推进的阶段化商机漏斗、客户联系人决策角色图谱、语音通话纪要联动、赢单输单归因与销售预测驾驶舱。",
+      "distribution": "host_entitled",
+      "pricing": "commercial_tiered",
+      "entitlementTokens": [
+        "crm",
+        "suite:revenue",
+        "suite:enterprise-all",
+        "*"
+      ],
+      "domains": [
+        "sales"
+      ],
+      "industries": [
+        "general"
+      ],
+      "requires": [
+        "party@^0.2.0",
+        "uom@^0.1.6",
+        "item-master@^0.1.2",
+        "call@^0.1.0",
+        "messaging-contract@^0.1.0",
+        "lead-contract@^0.1.0"
+      ],
+      "optionalContracts": [
+        "message.send/1"
+      ],
+      "artifact": {
+        "filename": "crm.json",
+        "sha256": "2027a5434161fd556f87b5cefb06d7fe6e07d047a27912eb7acd35bfdc310c92",
+        "delivery": "enterprise_bundle"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
+    },
+    {
+      "id": "discrete-manufacturing",
+      "vendor": "xinger",
+      "version": "0.2.2",
+      "minXirangVersion": "0.6.0",
+      "title": "Discrete Manufacturing",
+      "titleZh": "精密离散制造有限产能排产套件",
+      "summary": "提供高精度十进制 BOM、有限产能排产甘特画布、求解器合批建议及在途工单受控工艺升级。",
+      "distribution": "host_entitled",
+      "pricing": "commercial_tiered",
+      "entitlementTokens": [
+        "discrete-manufacturing",
+        "suite:manufacturing",
+        "suite:enterprise-all",
+        "*"
+      ],
+      "domains": [
+        "production"
+      ],
+      "industries": [
+        "manufacturing"
+      ],
+      "requires": [
+        "field-contract@^0.1.3"
+      ],
+      "optionalContracts": [
+        "station.pass/1"
+      ],
+      "artifact": {
+        "filename": "discrete-manufacturing.json",
+        "sha256": "36522c6b0767a7eaab01615e6a6f8852ccdb2be3e8e9cb331abfa954156b0e66",
+        "delivery": "enterprise_bundle"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
+    },
+    {
+      "id": "evoucher",
+      "vendor": "xinger",
+      "version": "0.2.1",
+      "minXirangVersion": "0.6.0",
+      "title": "Electronic Vouchers",
+      "titleZh": "法定电子会计凭证与数电票归档套件",
+      "summary": "支持财政部十类法定电子凭证与海关跨境票据采集、SM2/SM3 验签防重台账、增值税与关税拆分、gl.post/2 规则入账及 DA/T 94 XBRL 封包归档。",
+      "distribution": "host_entitled",
+      "pricing": "commercial_tiered",
+      "entitlementTokens": [
+        "evoucher",
+        "suite:finance",
+        "suite:enterprise-all",
+        "*"
+      ],
+      "domains": [
+        "accounting"
+      ],
+      "industries": [
+        "general",
+        "manufacturing",
+        "distribution"
+      ],
+      "requires": [
+        "corporate@^0.1.0",
+        "party@^0.2.4",
+        "gl-contract@^0.1.2"
+      ],
+      "optionalContracts": [
+        "gl.post/2"
+      ],
+      "artifact": {
+        "filename": "evoucher.json",
+        "sha256": "dda8b56398a4eb76182b8d4069a9830d844c7e5f4b7bf398d5887e8a1b599266",
+        "delivery": "enterprise_bundle"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
+    },
+    {
+      "id": "manufacturing",
+      "vendor": "xinger",
+      "version": "0.7.9",
+      "minXirangVersion": "0.6.0",
+      "title": "Manufacturing",
+      "titleZh": "数字孪生生产制造与车间执行套件",
+      "summary": "贯通 BOM 与工艺路线展开、件批次守恒报工、二维车间工位遥测、MES 过站互锁、电子秤实时采重与 MRP 倒排计划。",
+      "distribution": "host_entitled",
+      "pricing": "commercial_tiered",
+      "entitlementTokens": [
+        "manufacturing",
+        "suite:manufacturing",
+        "suite:enterprise-all",
+        "*"
+      ],
+      "domains": [
+        "production"
+      ],
+      "industries": [
+        "general",
+        "manufacturing"
+      ],
+      "requires": [
+        "item-master@^0.1.5",
+        "uom@^0.1.6",
+        "stock-contract@^0.1.3",
+        "gl-contract@^0.1.2",
+        "plan-contract@^0.1.0",
+        "field-contract@^0.1.3"
+      ],
+      "optionalContracts": [
+        "stock.post/1",
+        "stock.balance/1",
+        "gl.post/2",
+        "demand.plan/1",
+        "station.pass/1",
+        "measure.mass/1"
+      ],
+      "artifact": {
+        "filename": "manufacturing.json",
+        "sha256": "e0333d1150ec64e5c02de506d0b89c91e0ee352ee21862c6f7deb5f90565c84b",
+        "delivery": "enterprise_bundle"
+      },
+      "vendorKeyFingerprint": "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd"
+    }
+  ]
+}

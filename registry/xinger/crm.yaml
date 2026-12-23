@@ -1,0 +1,36 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-listing/1
+id: crm
+vendor: xinger
+version: 0.5.8
+minXirangVersion: 0.6.0
+title: CRM
+titleZh: 全链路客户关系与商机预测套件
+summary: 覆盖响应时效线索池、强制下一步推进的阶段化商机漏斗、客户联系人决策角色图谱、语音通话纪要联动、赢单输单归因与销售预测驾驶舱。
+distribution: host_entitled
+pricing: commercial_tiered
+entitlementTokens:
+  - crm
+  - suite:revenue
+  - suite:enterprise-all
+  - "*"
+domains:
+  - sales
+industries:
+  - general
+requires:
+  - party@^0.2.0
+  - uom@^0.1.6
+  - item-master@^0.1.2
+  - call@^0.1.0
+  - messaging-contract@^0.1.0
+  - lead-contract@^0.1.0
+optionalContracts:
+  - message.send/1
+artifact:
+  filename: crm.json
+  sha256: 2027a5434161fd556f87b5cefb06d7fe6e07d047a27912eb7acd35bfdc310c92
+  delivery: enterprise_bundle

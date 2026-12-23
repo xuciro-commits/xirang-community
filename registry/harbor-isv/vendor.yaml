@@ -1,0 +1,14 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-vendor/1
+vendorId: harbor-isv
+displayName: 海港跨境关务软件 (Harbor Trade ISV)
+legalEntity: 海港跨境软件技术（上海）有限公司
+tier: verified_isv
+status: active
+publicKeyEd25519: gbZyDeRQLjfdlJkY_BTxX1XTNnsUYq-9ZlZyXpHMPmQ
+keyFingerprint: ed25519:sha256:03bd8471c62dfa87164253a7b2628230
+homepage: https://github.com/xuciro-commits/xirang-community/tree/main/registry/harbor-isv
+supportEmail: support@harbor-trade-isv.example

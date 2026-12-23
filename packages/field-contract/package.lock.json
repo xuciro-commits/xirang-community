@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "package": "field-contract",
+  "version": "0.1.3",
+  "requires": [],
+  "artifact": "sha256:35771a37c5d2c96156ce4cc2caed77e39e4246e8b82f30770da9865b5ae0fbc5",
+  "assets": {
+    "contract/field.alert": {
+      "digest": "sha256:efa50622c5bc790d83f265d5a096a18582438da8fb43ee05aebd9acdc7c60fea",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    },
+    "contract/field.execute": {
+      "digest": "sha256:03d7653e63d07a31f64aa3c586a6960fcb9c2b14c8b181ee481a073eb34e4317",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    },
+    "contract/label.print": {
+      "digest": "sha256:94aa15fad7dcf7e6a75c5cf82ac56d9996cc91fe8557840cdcb6374c4234c670",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    },
+    "contract/material.move": {
+      "digest": "sha256:8b7bdbc5f8bee438d0ade087e03be01ed018a81cf8a3c7dfb328a2d5c206e8bc",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    },
+    "contract/measure.mass": {
+      "digest": "sha256:f98624e75b75c37dd61f93aadfc3066d25a3dff8741147039242d6ef48e6ecc5",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    },
+    "contract/station.pass": {
+      "digest": "sha256:1741f537ee9f37118de8877e3d84cf8593046b9cca0446fb1c3939d5593bad4e",
+      "contractVersion": 1,
+      "sourceVersion": "1.contract-1"
+    }
+  }
+}

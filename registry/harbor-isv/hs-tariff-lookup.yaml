@@ -1,0 +1,28 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-listing/1
+id: hs-tariff-lookup
+vendor: harbor-isv
+version: 0.4.0
+minXirangVersion: 0.6.0
+title: HS Tariff Lookup
+titleZh: 海关商品编码与税率速查工具包
+summary: 第三方 ISV 免费生态工具包示例：提供进出口 HS 编码申报要素、最惠国税率与监管条件离线速查，仅依赖物料与计量单位主数据。
+distribution: vendor_free
+pricing: free
+domains:
+  - trade
+industries:
+  - general
+  - manufacturing
+  - distribution
+requires:
+  - item-master@^0.1.5
+  - uom@^0.1.6
+optionalContracts: []
+artifact:
+  filename: hs-tariff-lookup.json
+  sha256: 4f21968f7f563e79b2a19d55a6108b22e3c1b29947c5d26f8a6e2d0e7b8a31c4
+  delivery: public_release

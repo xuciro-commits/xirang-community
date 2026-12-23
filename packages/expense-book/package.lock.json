@@ -1,0 +1,32 @@
+{
+  "format": 2,
+  "package": "expense-book",
+  "version": "0.1.0",
+  "requires": [
+    "gl-contract@^0.1.3"
+  ],
+  "artifact": "sha256:c8ac8e6d389294680d318fd81600f5a579425df9433838f7ff63af1b02a0bda8",
+  "assets": {
+    "app/expensebook": {
+      "digest": "sha256:80a83336027b9f9a7c290fe1ea2f82149f01dfb6eb8e94770e12fc6ebe62f723",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    },
+    "object/expensebook.entry": {
+      "digest": "sha256:b297d91202c76c8846f00b61e4ae0f6d8e9ee158f5a308ef3b81ea6656ea5958",
+      "contractVersion": 1,
+      "sourceVersion": "1",
+      "schemaVersions": [
+        {
+          "version": "schema.sha256.39b147aa0feaaacdaacfbcb9994783244458dbaceb0e9bae2a41223295fcf2f0",
+          "family": 1
+        }
+      ]
+    },
+    "page/expensebook.entry": {
+      "digest": "sha256:66d146ab707463cd33feb14a85c2e7d835f2a0c4009d953428dd3c11861cf46c",
+      "contractVersion": 1,
+      "sourceVersion": "1"
+    }
+  }
+}

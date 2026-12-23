@@ -1,0 +1,14 @@
+# Copyright (c) 2026 许强 (Xu Qiang). All rights reserved.
+# Author: 许强 (Xu Qiang)
+# SPDX-FileCopyrightText: 2026 许强 (Xu Qiang)
+# SPDX-License-Identifier: LicenseRef-Xirang-Proprietary-1.0
+schema: xirang.registry-vendor/1
+vendorId: xinger
+displayName: 形而科技 (Xinger)
+legalEntity: 许强 (Xu Qiang) / 形而科技 (Xinger)
+tier: official
+status: active
+publicKeyEd25519: AKoVT5fy2CbC5OfaHkLcXBjmnv4w0qtJo7lJHjI7NPQ
+keyFingerprint: ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd
+homepage: https://github.com/xuciro-commits/xirang-releases
+supportEmail: licensing@xinger.tech
