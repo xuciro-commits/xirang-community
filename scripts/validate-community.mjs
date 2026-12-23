@@ -310,8 +310,7 @@ export function validateCommunity({ rootDir, checkOnly = false } = {}) {
             `registry/${vDir}/vendor.yaml: keyFingerprint mismatch (declared ${vDoc.keyFingerprint}, derived ${derivedFp})`,
           );
         } else if (vDoc.status === "active") {
-          trustedVendorKeys[`${vDoc.vendorId}/${derivedFp}`] = vDoc.publicKeyEd25519;
-          trustedVendorKeys[derivedFp] = vDoc.publicKeyEd25519;
+          trustedVendorKeys[vDoc.vendorId] = [vDoc.publicKeyEd25519];
         }
       } catch (err) {
         errors.push(`registry/${vDir}/vendor.yaml: invalid publicKeyEd25519: ${err.message}`);

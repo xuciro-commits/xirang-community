@@ -1,6 +1,8 @@
 {
-  "harbor-isv/ed25519:sha256:03bd8471c62dfa87164253a7b2628230": "gbZyDeRQLjfdlJkY_BTxX1XTNnsUYq-9ZlZyXpHMPmQ",
-  "ed25519:sha256:03bd8471c62dfa87164253a7b2628230": "gbZyDeRQLjfdlJkY_BTxX1XTNnsUYq-9ZlZyXpHMPmQ",
-  "xinger/ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd": "AKoVT5fy2CbC5OfaHkLcXBjmnv4w0qtJo7lJHjI7NPQ",
-  "ed25519:sha256:bac46e6508016f7b19eed2d9b99320bd": "AKoVT5fy2CbC5OfaHkLcXBjmnv4w0qtJo7lJHjI7NPQ"
+  "harbor-isv": [
+    "gbZyDeRQLjfdlJkY_BTxX1XTNnsUYq-9ZlZyXpHMPmQ"
+  ],
+  "xinger": [
+    "AKoVT5fy2CbC5OfaHkLcXBjmnv4w0qtJo7lJHjI7NPQ"
+  ]
 }
