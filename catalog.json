@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "title": "Xirang Community Packages",
+  "packages": [
+    {
+      "id": "call",
+      "version": "0.1.0",
+      "title": "Phone calls",
+      "description": "The phone call capability, contract call/1. Apps that place calls declare uses call/1#dial on an action; a tenant administrator binds an implementation in Admin → Capabilities. Until then the entry stays hidden.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/call.json",
+      "sha256": "sha256:aa55c8403db5b3acb1fab25978818e538e301722155994989b32dffc6c30f615",
+      "listing": {
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "operations"
+        ],
+        "keywords": [
+          "call",
+          "phone",
+          "telephony",
+          "dial"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "Xirang",
+          "app": "call",
+          "relation": "original"
+        }
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "语音通话",
+          "description": "语音通话能力契约（call/1）。需要外呼的应用在动作上声明 uses call/1#dial，由管理员在“管理 → 能力连接器”中绑定实现；绑定前外呼入口自动隐藏。"
+        }
+      }
+    },
+    {
+      "id": "field-contract",
+      "version": "0.1.3",
+      "title": "Field contracts",
+      "description": "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/field-contract.json",
+      "sha256": "sha256:35771a37c5d2c96156ce4cc2caed77e39e4246e8b82f30770da9865b5ae0fbc5",
+      "listing": {
+        "industries": [
+          "general",
+          "manufacturing"
+        ],
+        "domains": [
+          "inventory",
+          "production"
+        ],
+        "keywords": [
+          "measurement",
+          "label",
+          "mes",
+          "agv",
+          "rcs"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "Xirang",
+          "app": "field",
+          "relation": "original"
+        }
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "现场能力契约",
+          "description": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。"
+        }
+      }
+    },
+    {
+      "id": "gl-contract",
+      "version": "0.1.3",
+      "title": "General ledger contract",
+      "description": "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/gl-contract.json",
+      "sha256": "sha256:ea9b48c5aef73abc1ee8a98b5d815eccda80b87d01bc9ff803872d52be5a21a6",
+      "listing": {
+        "industries": [
+          "general",
+          "manufacturing",
+          "distribution"
+        ],
+        "domains": [
+          "accounting"
+        ],
+        "keywords": [
+          "gl",
+          "ledger",
+          "voucher",
+          "contract"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "Xirang",
+          "app": "gl",
+          "relation": "original"
+        }
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "总账契约",
+          "description": "跨包总账凭证过账与冲销能力契约 gl.post/1 与 gl.post/2。"
+        }
+      }
+    },
+    {
+      "id": "lead-contract",
+      "version": "0.1.0",
+      "title": "Lead Intake Contract",
+      "description": "Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/lead-contract.json",
+      "sha256": "sha256:1fac914797874c066a35eb53305418307167b01862df008110bc845c1b724449",
+      "listing": {
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "sales",
+          "marketing"
+        ],
+        "keywords": [
+          "lead",
+          "intake",
+          "portal",
+          "inquiry",
+          "contract"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "Xirang",
+          "app": "lead-intake",
+          "relation": "original"
+        }
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "线索接入契约",
+          "description": "供公开门户、活动与合作伙伴渠道查重转入商业线索并回写下游关联记录的能力契约。"
+        }
+      }
+    },
+    {
+      "id": "messaging-contract",
+      "version": "0.1.0",
+      "title": "Outbound messaging contract",
+      "description": "Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/messaging-contract.json",
+      "sha256": "sha256:52327b3b1f74e0530f546a7182678aa0e87ebb15c54359b1a88ce56a97fbe669",
+      "listing": {
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "operations"
+        ],
+        "keywords": [
+          "messaging",
+          "email",
+          "sms",
+          "notification",
+          "contract"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "Xirang",
+          "app": "messaging",
+          "relation": "original"
+        }
+      },
+      "kind": "capability",
+      "locales": {
+        "zh-CN": {
+          "title": "消息触达契约",
+          "description": "跨包邮件与短信外呼投递能力契约 message.send/1，将业务包与外部通道网关解耦。"
+        }
+      }
+    },
+    {
+      "id": "expense-book",
+      "version": "0.1.0",
+      "title": "Expense Book",
+      "description": "Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/expense-book.json",
+      "sha256": "sha256:c8ac8e6d389294680d318fd81600f5a579425df9433838f7ff63af1b02a0bda8",
+      "listing": {
+        "icon": "banknotes",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "accounting",
+          "operations"
+        ],
+        "keywords": [
+          "expense",
+          "reimbursement",
+          "ledger",
+          "finance-starter"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "xirang-community",
+          "app": "expense-book",
+          "relation": "original"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "费用流水账",
+          "description": "基于 gl-contract 契约构建的轻量级团队费用报销与日常支出流水台账（零横向套件耦合）。"
+        }
+      }
+    },
+    {
+      "id": "lead-inbox",
+      "version": "0.1.0",
+      "title": "Lead Inbox",
+      "description": "Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.",
+      "url": "https://raw.githubusercontent.com/xuciro-commits/xirang-community/main/artifacts/lead-inbox.json",
+      "sha256": "sha256:0e30fe353304623ca35575cf64313dd7b840c49ae355f1d8147bd52b3a308ed2",
+      "listing": {
+        "icon": "identification",
+        "industries": [
+          "general"
+        ],
+        "domains": [
+          "sales"
+        ],
+        "keywords": [
+          "lead",
+          "inbox",
+          "customer",
+          "follow-up",
+          "crm-starter"
+        ],
+        "stage": "preview",
+        "source": {
+          "ecosystem": "xirang-community",
+          "app": "lead-inbox",
+          "relation": "original"
+        }
+      },
+      "kind": "application",
+      "locales": {
+        "zh-CN": {
+          "title": "线索收件箱",
+          "description": "基于 lead-contract 契约构建的轻量级客户线索登记与跟进台账（零横向套件耦合）。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1155 @@
+{
+  "id": "gl-contract",
+  "version": "0.1.3",
+  "title": "General ledger contract",
+  "namespace": "glcontract",
+  "description": "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.",
+  "languages": {
+    "zh-CN": {
+      "General ledger contract": "总账契约",
+      "General ledger voucher posting and reversal capability contract gl.post/1.": "跨包总账凭证过账与冲销能力契约 gl.post/1。",
+      "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.": "跨包总账凭证过账与冲销能力契约 gl.post/1 与 gl.post/2。",
+      "General ledger": "总账",
+      "General ledger v2": "总账 v2",
+      "Post and reverse balanced business vouchers in the general ledger across package authorities.": "跨包权威在总账中过账与冲销借贷平衡业务凭证。",
+      "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors across package authorities.": "跨包权威在总账中过账与冲销带四单穿透锚点、原币本位币双轨的多分录业务凭证。",
+      "Post voucher": "过账凭证",
+      "Post a business voucher using a configured accounting posting rule.": "按已配置的会计过账规则生成并过账业务凭证。",
+      "Post a rule-driven or explicit multi-leg business voucher with dual-currency and four-document lineage anchors.": "按会计过账规则或显式多分录腿生成并过账具备双币种与四单穿透锚点的业务凭证。",
+      "Reference": "单据标识",
+      "Voucher category word": "凭证字",
+      "Posting rule": "过账规则",
+      "Net amount": "不含税金额",
+      "Tax amount": "税额",
+      "Inventory valuation delta": "库存金额变动",
+      "Original currency": "原币币种",
+      "Exchange rate": "折算汇率",
+      "Original currency amount": "原币金额",
+      "Posting date": "过账日期",
+      "Source document type": "来源单据类型",
+      "Source document": "来源单据",
+      "Electronic voucher type": "电子凭证类型",
+      "Electronic voucher": "原始电子凭证",
+      "Settlement document type": "收付结算单类型",
+      "Settlement document": "收付结算单",
+      "Reverse voucher": "冲销凭证",
+      "Reverse a posted business voucher in an open period without editing original facts.": "在未关账期间反向冲销已过账业务凭证，保留原始事实。",
+      "Reversal date": "冲销日期",
+      "Posts a purchase receipt voucher": "过账一条采购收货凭证",
+      "Posts a VAT-split electronic purchase voucher": "过账一条价税分离电子采购凭证",
+      "GL-RCV-001": "GL-RCV-001",
+      "GL-V2-001": "GL-V2-001",
+      "PURCHASE_RECEIPT": "PURCHASE_RECEIPT",
+      "PURCHASE_INVOICE": "PURCHASE_INVOICE",
+      "purchasing.receipt": "purchasing.receipt",
+      "purchasing.purchase_invoice": "purchasing.purchase_invoice",
+      "evoucher.voucher": "evoucher.voucher",
+      "RCV-001": "RCV-001",
+      "PINV-001": "PINV-001",
+      "EV-001": "EV-001",
+      "CNY": "CNY",
+      "DEFAULT": "DEFAULT",
+      "Accounting book": "总账账簿",
+      "Remarks": "备注",
+      "Counterparty code": "往来单位编码",
+      "Cost center code": "成本中心编码",
+      "Cash flow activity": "现金流活动分类",
+      "Leg 1 account": "分录腿 1 科目",
+      "Leg 1 side": "分录腿 1 借贷方向",
+      "Leg 1 amount": "分录腿 1 本位币金额",
+      "Leg 1 original amount": "分录腿 1 原币金额",
+      "Leg 1 counterparty": "分录腿 1 往来单位",
+      "Leg 1 cost center": "分录腿 1 成本中心",
+      "Leg 1 cash flow activity": "分录腿 1 现金流活动",
+      "Leg 2 account": "分录腿 2 科目",
+      "Leg 2 side": "分录腿 2 借贷方向",
+      "Leg 2 amount": "分录腿 2 本位币金额",
+      "Leg 2 original amount": "分录腿 2 原币金额",
+      "Leg 2 counterparty": "分录腿 2 往来单位",
+      "Leg 2 cost center": "分录腿 2 成本中心",
+      "Leg 2 cash flow activity": "分录腿 2 现金流活动",
+      "Leg 3 account": "分录腿 3 科目",
+      "Leg 3 side": "分录腿 3 借贷方向",
+      "Leg 3 amount": "分录腿 3 本位币金额",
+      "Leg 3 original amount": "分录腿 3 原币金额",
+      "Leg 3 counterparty": "分录腿 3 往来单位",
+      "Leg 3 cost center": "分录腿 3 成本中心",
+      "Leg 3 cash flow activity": "分录腿 3 现金流活动",
+      "Leg 4 account": "分录腿 4 科目",
+      "Leg 4 side": "分录腿 4 借贷方向",
+      "Leg 4 amount": "分录腿 4 本位币金额",
+      "Leg 4 original amount": "分录腿 4 原币金额",
+      "Leg 4 counterparty": "分录腿 4 往来单位",
+      "Leg 4 cost center": "分录腿 4 成本中心",
+      "Leg 4 cash flow activity": "分录腿 4 现金流活动",
+      "Counterparty name": "往来单位名称",
+      "Due date": "到期日",
+      "Open item GL account": "未清项统驭科目",
+      "Open item kind": "未清项方向",
+      "General ledger v3": "总账 v3",
+      "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors and automatic AR/AP open-item subledger creation.": "跨包权威在总账中过账与冲销带四单穿透、双币种且支持自动生成应收应付未清项的多分录业务凭证。",
+      "Post a rule-driven or explicit multi-leg business voucher with dual-currency, four-document lineage anchors, and optional automatic AR/AP open-item subledger creation.": "按规则或显式多分录腿过账业务凭证，支持双币种、四单穿透锚点与可选的应收应付未清项自动落账。",
+      "Posts a VAT-split electronic purchase voucher with auto open item": "过账一条价税分离且自动落账未清项的电子采购凭证",
+      "GL-V3-001": "GL-V3-001",
+      "payable": "payable",
+      "Acme Supplier": "Acme Supplier"
+    }
+  },
+  "blueprint": {
+    "roots": [
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "gl.post"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "gl.post@2"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "gl.post@3"
+      }
+    ],
+    "assets": [
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "gl.post"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "gl.post",
+          "major": 1,
+          "title": "General ledger",
+          "description": "Post and reverse balanced business vouchers in the general ledger across package authorities.",
+          "actions": [
+            {
+              "name": "post",
+              "title": "Post voucher",
+              "description": "Post a business voucher using a configured accounting posting rule.",
+              "payload": [
+                {
+                  "name": "book",
+                  "label": "Accounting book",
+                  "type": "text"
+                },
+                {
+                  "name": "title",
+                  "label": "Reference",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "on",
+                  "label": "Posting date",
+                  "type": "date"
+                },
+                {
+                  "name": "rule",
+                  "label": "Posting rule",
+                  "type": "text"
+                },
+                {
+                  "name": "amount",
+                  "label": "Net amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "taxamount",
+                  "label": "Tax amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "inventorydelta",
+                  "label": "Inventory valuation delta",
+                  "type": "decimal"
+                },
+                {
+                  "name": "sourcetype",
+                  "label": "Source document type",
+                  "type": "text"
+                },
+                {
+                  "name": "sourceid",
+                  "label": "Source document",
+                  "type": "text",
+                  "refType": "sourcetype"
+                },
+                {
+                  "name": "party",
+                  "label": "Counterparty code",
+                  "type": "text"
+                },
+                {
+                  "name": "costcenter",
+                  "label": "Cost center code",
+                  "type": "text"
+                },
+                {
+                  "name": "cashflowsection",
+                  "label": "Cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "remarks",
+                  "label": "Remarks",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "name": "reverse",
+              "title": "Reverse voucher",
+              "description": "Reverse a posted business voucher in an open period without editing original facts.",
+              "payload": [
+                {
+                  "name": "on",
+                  "label": "Reversal date",
+                  "type": "date"
+                }
+              ]
+            }
+          ],
+          "tests": [
+            {
+              "name": "posts",
+              "title": "Posts a purchase receipt voucher",
+              "action": "post",
+              "payload": {
+                "book": "DEFAULT",
+                "title": "GL-RCV-001",
+                "rule": "PURCHASE_RECEIPT",
+                "amount": 100,
+                "taxamount": 0,
+                "inventorydelta": 100,
+                "on": "2026-11-10",
+                "sourcetype": "purchasing.receipt",
+                "sourceid": "RCV-001"
+              }
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "General ledger contract": "总账契约",
+              "General ledger voucher posting and reversal capability contract gl.post/1.": "跨包总账凭证过账与冲销能力契约 gl.post/1。",
+              "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.": "跨包总账凭证过账与冲销能力契约 gl.post/1 与 gl.post/2。",
+              "General ledger": "总账",
+              "General ledger v2": "总账 v2",
+              "Post and reverse balanced business vouchers in the general ledger across package authorities.": "跨包权威在总账中过账与冲销借贷平衡业务凭证。",
+              "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors across package authorities.": "跨包权威在总账中过账与冲销带四单穿透锚点、原币本位币双轨的多分录业务凭证。",
+              "Post voucher": "过账凭证",
+              "Post a business voucher using a configured accounting posting rule.": "按已配置的会计过账规则生成并过账业务凭证。",
+              "Post a rule-driven or explicit multi-leg business voucher with dual-currency and four-document lineage anchors.": "按会计过账规则或显式多分录腿生成并过账具备双币种与四单穿透锚点的业务凭证。",
+              "Reference": "单据标识",
+              "Voucher category word": "凭证字",
+              "Posting rule": "过账规则",
+              "Net amount": "不含税金额",
+              "Tax amount": "税额",
+              "Inventory valuation delta": "库存金额变动",
+              "Original currency": "原币币种",
+              "Exchange rate": "折算汇率",
+              "Original currency amount": "原币金额",
+              "Posting date": "过账日期",
+              "Source document type": "来源单据类型",
+              "Source document": "来源单据",
+              "Electronic voucher type": "电子凭证类型",
+              "Electronic voucher": "原始电子凭证",
+              "Settlement document type": "收付结算单类型",
+              "Settlement document": "收付结算单",
+              "Reverse voucher": "冲销凭证",
+              "Reverse a posted business voucher in an open period without editing original facts.": "在未关账期间反向冲销已过账业务凭证，保留原始事实。",
+              "Reversal date": "冲销日期",
+              "Posts a purchase receipt voucher": "过账一条采购收货凭证",
+              "Posts a VAT-split electronic purchase voucher": "过账一条价税分离电子采购凭证",
+              "GL-RCV-001": "GL-RCV-001",
+              "GL-V2-001": "GL-V2-001",
+              "PURCHASE_RECEIPT": "PURCHASE_RECEIPT",
+              "PURCHASE_INVOICE": "PURCHASE_INVOICE",
+              "purchasing.receipt": "purchasing.receipt",
+              "purchasing.purchase_invoice": "purchasing.purchase_invoice",
+              "evoucher.voucher": "evoucher.voucher",
+              "RCV-001": "RCV-001",
+              "PINV-001": "PINV-001",
+              "EV-001": "EV-001",
+              "CNY": "CNY",
+              "DEFAULT": "DEFAULT",
+              "Accounting book": "总账账簿",
+              "Remarks": "备注",
+              "Counterparty code": "往来单位编码",
+              "Cost center code": "成本中心编码",
+              "Cash flow activity": "现金流活动分类",
+              "Leg 1 account": "分录腿 1 科目",
+              "Leg 1 side": "分录腿 1 借贷方向",
+              "Leg 1 amount": "分录腿 1 本位币金额",
+              "Leg 1 original amount": "分录腿 1 原币金额",
+              "Leg 1 counterparty": "分录腿 1 往来单位",
+              "Leg 1 cost center": "分录腿 1 成本中心",
+              "Leg 1 cash flow activity": "分录腿 1 现金流活动",
+              "Leg 2 account": "分录腿 2 科目",
+              "Leg 2 side": "分录腿 2 借贷方向",
+              "Leg 2 amount": "分录腿 2 本位币金额",
+              "Leg 2 original amount": "分录腿 2 原币金额",
+              "Leg 2 counterparty": "分录腿 2 往来单位",
+              "Leg 2 cost center": "分录腿 2 成本中心",
+              "Leg 2 cash flow activity": "分录腿 2 现金流活动",
+              "Leg 3 account": "分录腿 3 科目",
+              "Leg 3 side": "分录腿 3 借贷方向",
+              "Leg 3 amount": "分录腿 3 本位币金额",
+              "Leg 3 original amount": "分录腿 3 原币金额",
+              "Leg 3 counterparty": "分录腿 3 往来单位",
+              "Leg 3 cost center": "分录腿 3 成本中心",
+              "Leg 3 cash flow activity": "分录腿 3 现金流活动",
+              "Leg 4 account": "分录腿 4 科目",
+              "Leg 4 side": "分录腿 4 借贷方向",
+              "Leg 4 amount": "分录腿 4 本位币金额",
+              "Leg 4 original amount": "分录腿 4 原币金额",
+              "Leg 4 counterparty": "分录腿 4 往来单位",
+              "Leg 4 cost center": "分录腿 4 成本中心",
+              "Leg 4 cash flow activity": "分录腿 4 现金流活动",
+              "Counterparty name": "往来单位名称",
+              "Due date": "到期日",
+              "Open item GL account": "未清项统驭科目",
+              "Open item kind": "未清项方向",
+              "General ledger v3": "总账 v3",
+              "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors and automatic AR/AP open-item subledger creation.": "跨包权威在总账中过账与冲销带四单穿透、双币种且支持自动生成应收应付未清项的多分录业务凭证。",
+              "Post a rule-driven or explicit multi-leg business voucher with dual-currency, four-document lineage anchors, and optional automatic AR/AP open-item subledger creation.": "按规则或显式多分录腿过账业务凭证，支持双币种、四单穿透锚点与可选的应收应付未清项自动落账。",
+              "Posts a VAT-split electronic purchase voucher with auto open item": "过账一条价税分离且自动落账未清项的电子采购凭证",
+              "GL-V3-001": "GL-V3-001",
+              "payable": "payable",
+              "Acme Supplier": "Acme Supplier"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "gl.post@2"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "gl.post",
+          "major": 2,
+          "title": "General ledger v2",
+          "description": "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors across package authorities.",
+          "actions": [
+            {
+              "name": "post",
+              "title": "Post voucher",
+              "description": "Post a rule-driven or explicit multi-leg business voucher with dual-currency and four-document lineage anchors.",
+              "payload": [
+                {
+                  "name": "book",
+                  "label": "Accounting book",
+                  "type": "text"
+                },
+                {
+                  "name": "title",
+                  "label": "Reference",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "on",
+                  "label": "Posting date",
+                  "type": "date"
+                },
+                {
+                  "name": "voucherword",
+                  "label": "Voucher category word",
+                  "type": "text"
+                },
+                {
+                  "name": "rule",
+                  "label": "Posting rule",
+                  "type": "text"
+                },
+                {
+                  "name": "amount",
+                  "label": "Net amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "taxamount",
+                  "label": "Tax amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "inventorydelta",
+                  "label": "Inventory valuation delta",
+                  "type": "decimal"
+                },
+                {
+                  "name": "originalcurrency",
+                  "label": "Original currency",
+                  "type": "text"
+                },
+                {
+                  "name": "exchangerate",
+                  "label": "Exchange rate",
+                  "type": "decimal"
+                },
+                {
+                  "name": "originalamount",
+                  "label": "Original currency amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "sourcetype",
+                  "label": "Source document type",
+                  "type": "text"
+                },
+                {
+                  "name": "sourceid",
+                  "label": "Source document",
+                  "type": "text",
+                  "refType": "sourcetype"
+                },
+                {
+                  "name": "evouchertype",
+                  "label": "Electronic voucher type",
+                  "type": "text"
+                },
+                {
+                  "name": "evoucherid",
+                  "label": "Electronic voucher",
+                  "type": "text",
+                  "refType": "evouchertype"
+                },
+                {
+                  "name": "settlementtype",
+                  "label": "Settlement document type",
+                  "type": "text"
+                },
+                {
+                  "name": "settlementid",
+                  "label": "Settlement document",
+                  "type": "text",
+                  "refType": "settlementtype"
+                },
+                {
+                  "name": "party",
+                  "label": "Counterparty code",
+                  "type": "text"
+                },
+                {
+                  "name": "costcenter",
+                  "label": "Cost center code",
+                  "type": "text"
+                },
+                {
+                  "name": "cashflowsection",
+                  "label": "Cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "remarks",
+                  "label": "Remarks",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1account",
+                  "label": "Leg 1 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1side",
+                  "label": "Leg 1 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1amount",
+                  "label": "Leg 1 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg1originalamount",
+                  "label": "Leg 1 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg1party",
+                  "label": "Leg 1 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1costcenter",
+                  "label": "Leg 1 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1cashflow",
+                  "label": "Leg 1 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2account",
+                  "label": "Leg 2 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2side",
+                  "label": "Leg 2 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2amount",
+                  "label": "Leg 2 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg2originalamount",
+                  "label": "Leg 2 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg2party",
+                  "label": "Leg 2 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2costcenter",
+                  "label": "Leg 2 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2cashflow",
+                  "label": "Leg 2 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3account",
+                  "label": "Leg 3 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3side",
+                  "label": "Leg 3 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3amount",
+                  "label": "Leg 3 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg3originalamount",
+                  "label": "Leg 3 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg3party",
+                  "label": "Leg 3 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3costcenter",
+                  "label": "Leg 3 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3cashflow",
+                  "label": "Leg 3 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4account",
+                  "label": "Leg 4 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4side",
+                  "label": "Leg 4 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4amount",
+                  "label": "Leg 4 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg4originalamount",
+                  "label": "Leg 4 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg4party",
+                  "label": "Leg 4 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4costcenter",
+                  "label": "Leg 4 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4cashflow",
+                  "label": "Leg 4 cash flow activity",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "name": "reverse",
+              "title": "Reverse voucher",
+              "description": "Reverse a posted business voucher in an open period without editing original facts.",
+              "payload": [
+                {
+                  "name": "on",
+                  "label": "Reversal date",
+                  "type": "date"
+                }
+              ]
+            }
+          ],
+          "tests": [
+            {
+              "name": "posts",
+              "title": "Posts a VAT-split electronic purchase voucher",
+              "action": "post",
+              "payload": {
+                "book": "DEFAULT",
+                "title": "GL-V2-001",
+                "rule": "PURCHASE_INVOICE",
+                "amount": 1000,
+                "taxamount": 130,
+                "inventorydelta": 0,
+                "originalcurrency": "CNY",
+                "exchangerate": 1,
+                "originalamount": 1130,
+                "on": "2026-11-10",
+                "sourcetype": "purchasing.purchase_invoice",
+                "sourceid": "PINV-001",
+                "evouchertype": "evoucher.voucher",
+                "evoucherid": "EV-001"
+              }
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "General ledger contract": "总账契约",
+              "General ledger voucher posting and reversal capability contract gl.post/1.": "跨包总账凭证过账与冲销能力契约 gl.post/1。",
+              "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.": "跨包总账凭证过账与冲销能力契约 gl.post/1 与 gl.post/2。",
+              "General ledger": "总账",
+              "General ledger v2": "总账 v2",
+              "Post and reverse balanced business vouchers in the general ledger across package authorities.": "跨包权威在总账中过账与冲销借贷平衡业务凭证。",
+              "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors across package authorities.": "跨包权威在总账中过账与冲销带四单穿透锚点、原币本位币双轨的多分录业务凭证。",
+              "Post voucher": "过账凭证",
+              "Post a business voucher using a configured accounting posting rule.": "按已配置的会计过账规则生成并过账业务凭证。",
+              "Post a rule-driven or explicit multi-leg business voucher with dual-currency and four-document lineage anchors.": "按会计过账规则或显式多分录腿生成并过账具备双币种与四单穿透锚点的业务凭证。",
+              "Reference": "单据标识",
+              "Voucher category word": "凭证字",
+              "Posting rule": "过账规则",
+              "Net amount": "不含税金额",
+              "Tax amount": "税额",
+              "Inventory valuation delta": "库存金额变动",
+              "Original currency": "原币币种",
+              "Exchange rate": "折算汇率",
+              "Original currency amount": "原币金额",
+              "Posting date": "过账日期",
+              "Source document type": "来源单据类型",
+              "Source document": "来源单据",
+              "Electronic voucher type": "电子凭证类型",
+              "Electronic voucher": "原始电子凭证",
+              "Settlement document type": "收付结算单类型",
+              "Settlement document": "收付结算单",
+              "Reverse voucher": "冲销凭证",
+              "Reverse a posted business voucher in an open period without editing original facts.": "在未关账期间反向冲销已过账业务凭证，保留原始事实。",
+              "Reversal date": "冲销日期",
+              "Posts a purchase receipt voucher": "过账一条采购收货凭证",
+              "Posts a VAT-split electronic purchase voucher": "过账一条价税分离电子采购凭证",
+              "GL-RCV-001": "GL-RCV-001",
+              "GL-V2-001": "GL-V2-001",
+              "PURCHASE_RECEIPT": "PURCHASE_RECEIPT",
+              "PURCHASE_INVOICE": "PURCHASE_INVOICE",
+              "purchasing.receipt": "purchasing.receipt",
+              "purchasing.purchase_invoice": "purchasing.purchase_invoice",
+              "evoucher.voucher": "evoucher.voucher",
+              "RCV-001": "RCV-001",
+              "PINV-001": "PINV-001",
+              "EV-001": "EV-001",
+              "CNY": "CNY",
+              "DEFAULT": "DEFAULT",
+              "Accounting book": "总账账簿",
+              "Remarks": "备注",
+              "Counterparty code": "往来单位编码",
+              "Cost center code": "成本中心编码",
+              "Cash flow activity": "现金流活动分类",
+              "Leg 1 account": "分录腿 1 科目",
+              "Leg 1 side": "分录腿 1 借贷方向",
+              "Leg 1 amount": "分录腿 1 本位币金额",
+              "Leg 1 original amount": "分录腿 1 原币金额",
+              "Leg 1 counterparty": "分录腿 1 往来单位",
+              "Leg 1 cost center": "分录腿 1 成本中心",
+              "Leg 1 cash flow activity": "分录腿 1 现金流活动",
+              "Leg 2 account": "分录腿 2 科目",
+              "Leg 2 side": "分录腿 2 借贷方向",
+              "Leg 2 amount": "分录腿 2 本位币金额",
+              "Leg 2 original amount": "分录腿 2 原币金额",
+              "Leg 2 counterparty": "分录腿 2 往来单位",
+              "Leg 2 cost center": "分录腿 2 成本中心",
+              "Leg 2 cash flow activity": "分录腿 2 现金流活动",
+              "Leg 3 account": "分录腿 3 科目",
+              "Leg 3 side": "分录腿 3 借贷方向",
+              "Leg 3 amount": "分录腿 3 本位币金额",
+              "Leg 3 original amount": "分录腿 3 原币金额",
+              "Leg 3 counterparty": "分录腿 3 往来单位",
+              "Leg 3 cost center": "分录腿 3 成本中心",
+              "Leg 3 cash flow activity": "分录腿 3 现金流活动",
+              "Leg 4 account": "分录腿 4 科目",
+              "Leg 4 side": "分录腿 4 借贷方向",
+              "Leg 4 amount": "分录腿 4 本位币金额",
+              "Leg 4 original amount": "分录腿 4 原币金额",
+              "Leg 4 counterparty": "分录腿 4 往来单位",
+              "Leg 4 cost center": "分录腿 4 成本中心",
+              "Leg 4 cash flow activity": "分录腿 4 现金流活动",
+              "Counterparty name": "往来单位名称",
+              "Due date": "到期日",
+              "Open item GL account": "未清项统驭科目",
+              "Open item kind": "未清项方向",
+              "General ledger v3": "总账 v3",
+              "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors and automatic AR/AP open-item subledger creation.": "跨包权威在总账中过账与冲销带四单穿透、双币种且支持自动生成应收应付未清项的多分录业务凭证。",
+              "Post a rule-driven or explicit multi-leg business voucher with dual-currency, four-document lineage anchors, and optional automatic AR/AP open-item subledger creation.": "按规则或显式多分录腿过账业务凭证，支持双币种、四单穿透锚点与可选的应收应付未清项自动落账。",
+              "Posts a VAT-split electronic purchase voucher with auto open item": "过账一条价税分离且自动落账未清项的电子采购凭证",
+              "GL-V3-001": "GL-V3-001",
+              "payable": "payable",
+              "Acme Supplier": "Acme Supplier"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "gl.post@3"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "gl.post",
+          "major": 3,
+          "title": "General ledger v3",
+          "description": "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors and automatic AR/AP open-item subledger creation.",
+          "actions": [
+            {
+              "name": "post",
+              "title": "Post voucher",
+              "description": "Post a rule-driven or explicit multi-leg business voucher with dual-currency, four-document lineage anchors, and optional automatic AR/AP open-item subledger creation.",
+              "payload": [
+                {
+                  "name": "book",
+                  "label": "Accounting book",
+                  "type": "text"
+                },
+                {
+                  "name": "title",
+                  "label": "Reference",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "on",
+                  "label": "Posting date",
+                  "type": "date"
+                },
+                {
+                  "name": "voucherword",
+                  "label": "Voucher category word",
+                  "type": "text"
+                },
+                {
+                  "name": "rule",
+                  "label": "Posting rule",
+                  "type": "text"
+                },
+                {
+                  "name": "amount",
+                  "label": "Net amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "taxamount",
+                  "label": "Tax amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "inventorydelta",
+                  "label": "Inventory valuation delta",
+                  "type": "decimal"
+                },
+                {
+                  "name": "originalcurrency",
+                  "label": "Original currency",
+                  "type": "text"
+                },
+                {
+                  "name": "exchangerate",
+                  "label": "Exchange rate",
+                  "type": "decimal"
+                },
+                {
+                  "name": "originalamount",
+                  "label": "Original currency amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "sourcetype",
+                  "label": "Source document type",
+                  "type": "text"
+                },
+                {
+                  "name": "sourceid",
+                  "label": "Source document",
+                  "type": "text",
+                  "refType": "sourcetype"
+                },
+                {
+                  "name": "evouchertype",
+                  "label": "Electronic voucher type",
+                  "type": "text"
+                },
+                {
+                  "name": "evoucherid",
+                  "label": "Electronic voucher",
+                  "type": "text",
+                  "refType": "evouchertype"
+                },
+                {
+                  "name": "settlementtype",
+                  "label": "Settlement document type",
+                  "type": "text"
+                },
+                {
+                  "name": "settlementid",
+                  "label": "Settlement document",
+                  "type": "text",
+                  "refType": "settlementtype"
+                },
+                {
+                  "name": "party",
+                  "label": "Counterparty code",
+                  "type": "text"
+                },
+                {
+                  "name": "costcenter",
+                  "label": "Cost center code",
+                  "type": "text"
+                },
+                {
+                  "name": "cashflowsection",
+                  "label": "Cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "remarks",
+                  "label": "Remarks",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1account",
+                  "label": "Leg 1 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1side",
+                  "label": "Leg 1 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1amount",
+                  "label": "Leg 1 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg1originalamount",
+                  "label": "Leg 1 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg1party",
+                  "label": "Leg 1 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1costcenter",
+                  "label": "Leg 1 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg1cashflow",
+                  "label": "Leg 1 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2account",
+                  "label": "Leg 2 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2side",
+                  "label": "Leg 2 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2amount",
+                  "label": "Leg 2 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg2originalamount",
+                  "label": "Leg 2 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg2party",
+                  "label": "Leg 2 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2costcenter",
+                  "label": "Leg 2 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg2cashflow",
+                  "label": "Leg 2 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3account",
+                  "label": "Leg 3 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3side",
+                  "label": "Leg 3 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3amount",
+                  "label": "Leg 3 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg3originalamount",
+                  "label": "Leg 3 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg3party",
+                  "label": "Leg 3 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3costcenter",
+                  "label": "Leg 3 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg3cashflow",
+                  "label": "Leg 3 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4account",
+                  "label": "Leg 4 account",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4side",
+                  "label": "Leg 4 side",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4amount",
+                  "label": "Leg 4 amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg4originalamount",
+                  "label": "Leg 4 original amount",
+                  "type": "decimal"
+                },
+                {
+                  "name": "leg4party",
+                  "label": "Leg 4 counterparty",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4costcenter",
+                  "label": "Leg 4 cost center",
+                  "type": "text"
+                },
+                {
+                  "name": "leg4cashflow",
+                  "label": "Leg 4 cash flow activity",
+                  "type": "text"
+                },
+                {
+                  "name": "openitemkind",
+                  "label": "Open item kind",
+                  "type": "text"
+                },
+                {
+                  "name": "duedate",
+                  "label": "Due date",
+                  "type": "date"
+                },
+                {
+                  "name": "partyname",
+                  "label": "Counterparty name",
+                  "type": "text"
+                },
+                {
+                  "name": "openaccount",
+                  "label": "Open item GL account",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "name": "reverse",
+              "title": "Reverse voucher",
+              "description": "Reverse a posted business voucher in an open period without editing original facts.",
+              "payload": [
+                {
+                  "name": "on",
+                  "label": "Reversal date",
+                  "type": "date"
+                }
+              ]
+            }
+          ],
+          "tests": [
+            {
+              "name": "posts",
+              "title": "Posts a VAT-split electronic purchase voucher with auto open item",
+              "action": "post",
+              "payload": {
+                "book": "DEFAULT",
+                "title": "GL-V3-001",
+                "rule": "PURCHASE_INVOICE",
+                "amount": 1000,
+                "taxamount": 130,
+                "inventorydelta": 0,
+                "originalcurrency": "CNY",
+                "exchangerate": 1,
+                "originalamount": 1130,
+                "on": "2026-11-10",
+                "sourcetype": "purchasing.purchase_invoice",
+                "sourceid": "PINV-001",
+                "evouchertype": "evoucher.voucher",
+                "evoucherid": "EV-001",
+                "openitemkind": "payable",
+                "duedate": "2026-12-10",
+                "partyname": "Acme Supplier"
+              }
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "General ledger contract": "总账契约",
+              "General ledger voucher posting and reversal capability contract gl.post/1.": "跨包总账凭证过账与冲销能力契约 gl.post/1。",
+              "General ledger voucher posting and reversal capability contracts gl.post/1 and gl.post/2.": "跨包总账凭证过账与冲销能力契约 gl.post/1 与 gl.post/2。",
+              "General ledger": "总账",
+              "General ledger v2": "总账 v2",
+              "Post and reverse balanced business vouchers in the general ledger across package authorities.": "跨包权威在总账中过账与冲销借贷平衡业务凭证。",
+              "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors across package authorities.": "跨包权威在总账中过账与冲销带四单穿透锚点、原币本位币双轨的多分录业务凭证。",
+              "Post voucher": "过账凭证",
+              "Post a business voucher using a configured accounting posting rule.": "按已配置的会计过账规则生成并过账业务凭证。",
+              "Post a rule-driven or explicit multi-leg business voucher with dual-currency and four-document lineage anchors.": "按会计过账规则或显式多分录腿生成并过账具备双币种与四单穿透锚点的业务凭证。",
+              "Reference": "单据标识",
+              "Voucher category word": "凭证字",
+              "Posting rule": "过账规则",
+              "Net amount": "不含税金额",
+              "Tax amount": "税额",
+              "Inventory valuation delta": "库存金额变动",
+              "Original currency": "原币币种",
+              "Exchange rate": "折算汇率",
+              "Original currency amount": "原币金额",
+              "Posting date": "过账日期",
+              "Source document type": "来源单据类型",
+              "Source document": "来源单据",
+              "Electronic voucher type": "电子凭证类型",
+              "Electronic voucher": "原始电子凭证",
+              "Settlement document type": "收付结算单类型",
+              "Settlement document": "收付结算单",
+              "Reverse voucher": "冲销凭证",
+              "Reverse a posted business voucher in an open period without editing original facts.": "在未关账期间反向冲销已过账业务凭证，保留原始事实。",
+              "Reversal date": "冲销日期",
+              "Posts a purchase receipt voucher": "过账一条采购收货凭证",
+              "Posts a VAT-split electronic purchase voucher": "过账一条价税分离电子采购凭证",
+              "GL-RCV-001": "GL-RCV-001",
+              "GL-V2-001": "GL-V2-001",
+              "PURCHASE_RECEIPT": "PURCHASE_RECEIPT",
+              "PURCHASE_INVOICE": "PURCHASE_INVOICE",
+              "purchasing.receipt": "purchasing.receipt",
+              "purchasing.purchase_invoice": "purchasing.purchase_invoice",
+              "evoucher.voucher": "evoucher.voucher",
+              "RCV-001": "RCV-001",
+              "PINV-001": "PINV-001",
+              "EV-001": "EV-001",
+              "CNY": "CNY",
+              "DEFAULT": "DEFAULT",
+              "Accounting book": "总账账簿",
+              "Remarks": "备注",
+              "Counterparty code": "往来单位编码",
+              "Cost center code": "成本中心编码",
+              "Cash flow activity": "现金流活动分类",
+              "Leg 1 account": "分录腿 1 科目",
+              "Leg 1 side": "分录腿 1 借贷方向",
+              "Leg 1 amount": "分录腿 1 本位币金额",
+              "Leg 1 original amount": "分录腿 1 原币金额",
+              "Leg 1 counterparty": "分录腿 1 往来单位",
+              "Leg 1 cost center": "分录腿 1 成本中心",
+              "Leg 1 cash flow activity": "分录腿 1 现金流活动",
+              "Leg 2 account": "分录腿 2 科目",
+              "Leg 2 side": "分录腿 2 借贷方向",
+              "Leg 2 amount": "分录腿 2 本位币金额",
+              "Leg 2 original amount": "分录腿 2 原币金额",
+              "Leg 2 counterparty": "分录腿 2 往来单位",
+              "Leg 2 cost center": "分录腿 2 成本中心",
+              "Leg 2 cash flow activity": "分录腿 2 现金流活动",
+              "Leg 3 account": "分录腿 3 科目",
+              "Leg 3 side": "分录腿 3 借贷方向",
+              "Leg 3 amount": "分录腿 3 本位币金额",
+              "Leg 3 original amount": "分录腿 3 原币金额",
+              "Leg 3 counterparty": "分录腿 3 往来单位",
+              "Leg 3 cost center": "分录腿 3 成本中心",
+              "Leg 3 cash flow activity": "分录腿 3 现金流活动",
+              "Leg 4 account": "分录腿 4 科目",
+              "Leg 4 side": "分录腿 4 借贷方向",
+              "Leg 4 amount": "分录腿 4 本位币金额",
+              "Leg 4 original amount": "分录腿 4 原币金额",
+              "Leg 4 counterparty": "分录腿 4 往来单位",
+              "Leg 4 cost center": "分录腿 4 成本中心",
+              "Leg 4 cash flow activity": "分录腿 4 现金流活动",
+              "Counterparty name": "往来单位名称",
+              "Due date": "到期日",
+              "Open item GL account": "未清项统驭科目",
+              "Open item kind": "未清项方向",
+              "General ledger v3": "总账 v3",
+              "Post and reverse multi-leg, dual-currency business vouchers with four-document lineage anchors and automatic AR/AP open-item subledger creation.": "跨包权威在总账中过账与冲销带四单穿透、双币种且支持自动生成应收应付未清项的多分录业务凭证。",
+              "Post a rule-driven or explicit multi-leg business voucher with dual-currency, four-document lineage anchors, and optional automatic AR/AP open-item subledger creation.": "按规则或显式多分录腿过账业务凭证，支持双币种、四单穿透锚点与可选的应收应付未清项自动落账。",
+              "Posts a VAT-split electronic purchase voucher with auto open item": "过账一条价税分离且自动落账未清项的电子采购凭证",
+              "GL-V3-001": "GL-V3-001",
+              "payable": "payable",
+              "Acme Supplier": "Acme Supplier"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

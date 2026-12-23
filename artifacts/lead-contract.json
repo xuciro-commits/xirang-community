@@ -1,0 +1,150 @@
+{
+  "id": "lead-contract",
+  "version": "0.1.0",
+  "title": "Lead Intake Contract",
+  "namespace": "leadintake",
+  "description": "Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.",
+  "languages": {
+    "zh-CN": {
+      "Lead Intake Contract": "线索接入契约",
+      "Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.": "供公开门户、活动与合作伙伴渠道查重转入商业线索并回写下游关联记录的能力契约。",
+      "Inbound lead intake": "外部线索接入",
+      "Accept a qualified public inquiry, deduplicate by contact email or organization, and return the downstream business record identity.": "接收有效官网咨询单，按工作邮箱或公司名称查重并回写下游业务线索标识。",
+      "Ingest public inquiry": "转入公开咨询线索",
+      "Create or match a commercial lead from an accepted public portal inquiry.": "将已落盘的官网咨询单查重匹配或新建为商业销售线索。",
+      "Ingests a qualified enterprise architecture inquiry": "转入一条企业私有化部署咨询线索",
+      "Evaluating single-binary private deployment for 1,200 manufacturing operators.": "评估 1,200 名制造产线员工的单机私有化部署方案。",
+      "Contact name": "联系人姓名",
+      "Work email": "工作邮箱",
+      "Phone": "电话",
+      "Company": "公司或组织",
+      "Role": "职务",
+      "Inquiry details": "咨询详情",
+      "Acquisition source": "来源渠道",
+      "Source page slug": "来源页面标识",
+      "Inquiry record ID": "原咨询单号"
+    }
+  },
+  "blueprint": {
+    "roots": [
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "lead.intake"
+      }
+    ],
+    "assets": [
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "lead.intake"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "lead.intake",
+          "major": 1,
+          "title": "Inbound lead intake",
+          "description": "Accept a qualified public inquiry, deduplicate by contact email or organization, and return the downstream business record identity.",
+          "actions": [
+            {
+              "name": "ingest",
+              "title": "Ingest public inquiry",
+              "description": "Create or match a commercial lead from an accepted public portal inquiry.",
+              "payload": [
+                {
+                  "name": "name",
+                  "label": "Contact name",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "email",
+                  "label": "Work email",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "phone",
+                  "label": "Phone",
+                  "type": "text"
+                },
+                {
+                  "name": "company",
+                  "label": "Company",
+                  "type": "text"
+                },
+                {
+                  "name": "role",
+                  "label": "Role",
+                  "type": "text"
+                },
+                {
+                  "name": "message",
+                  "label": "Inquiry details",
+                  "type": "longtext"
+                },
+                {
+                  "name": "source",
+                  "label": "Acquisition source",
+                  "type": "text"
+                },
+                {
+                  "name": "pageslug",
+                  "label": "Source page slug",
+                  "type": "text"
+                },
+                {
+                  "name": "reference",
+                  "label": "Inquiry record ID",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "tests": [
+            {
+              "name": "ingests",
+              "title": "Ingests a qualified enterprise architecture inquiry",
+              "action": "ingest",
+              "payload": {
+                "name": "Linnea Berg",
+                "email": "linnea@northwind.example",
+                "company": "Northwind Tooling",
+                "role": "VP Engineering",
+                "message": "Evaluating single-binary private deployment for 1,200 manufacturing operators.",
+                "source": "portal",
+                "pageslug": "architecture",
+                "reference": "INQ-2026-00001"
+              }
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "Lead Intake Contract": "线索接入契约",
+              "Capability contract for deduplicated inbound lead intake from public portals, events, and partner channels with polymorphic downstream traceability.": "供公开门户、活动与合作伙伴渠道查重转入商业线索并回写下游关联记录的能力契约。",
+              "Inbound lead intake": "外部线索接入",
+              "Accept a qualified public inquiry, deduplicate by contact email or organization, and return the downstream business record identity.": "接收有效官网咨询单，按工作邮箱或公司名称查重并回写下游业务线索标识。",
+              "Ingest public inquiry": "转入公开咨询线索",
+              "Create or match a commercial lead from an accepted public portal inquiry.": "将已落盘的官网咨询单查重匹配或新建为商业销售线索。",
+              "Ingests a qualified enterprise architecture inquiry": "转入一条企业私有化部署咨询线索",
+              "Evaluating single-binary private deployment for 1,200 manufacturing operators.": "评估 1,200 名制造产线员工的单机私有化部署方案。",
+              "Contact name": "联系人姓名",
+              "Work email": "工作邮箱",
+              "Phone": "电话",
+              "Company": "公司或组织",
+              "Role": "职务",
+              "Inquiry details": "咨询详情",
+              "Acquisition source": "来源渠道",
+              "Source page slug": "来源页面标识",
+              "Inquiry record ID": "原咨询单号"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

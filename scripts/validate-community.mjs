@@ -407,6 +407,31 @@ export function validateCommunity({ rootDir, checkOnly = false } = {}) {
     }
   }
 
+  // Verify root catalog.json & compiled artifacts/*.json integrity if present
+  const catalogPath = path.join(rootDir, "catalog.json");
+  if (fs.existsSync(catalogPath)) {
+    try {
+      const cat = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+      if (cat.version !== 1 || !Array.isArray(cat.packages)) {
+        errors.push("catalog.json: must carry version: 1 and packages array");
+      } else {
+        for (const entry of cat.packages) {
+          const artFile = path.join(rootDir, "artifacts", `${entry.id}.json`);
+          if (!fs.existsSync(artFile)) {
+            errors.push(`catalog.json: missing compiled artifact artifacts/${entry.id}.json`);
+            continue;
+          }
+          const actualSha = "sha256:" + crypto.createHash("sha256").update(fs.readFileSync(artFile)).digest("hex");
+          if (entry.sha256 !== actualSha) {
+            errors.push(`catalog.json: sha256 drift for ${entry.id} (catalog ${entry.sha256} vs artifact ${actualSha})`);
+          }
+        }
+      }
+    } catch (err) {
+      errors.push(`catalog.json: invalid JSON (${err.message})`);
+    }
+  }
+
   const indexPayload = {
     schema: "xirang.community-index/1",
     vendors,

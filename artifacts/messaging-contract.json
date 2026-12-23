@@ -1,0 +1,127 @@
+{
+  "id": "messaging-contract",
+  "version": "0.1.0",
+  "title": "Outbound messaging contract",
+  "namespace": "messagingcontract",
+  "description": "Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.",
+  "languages": {
+    "zh-CN": {
+      "Outbound messaging contract": "消息触达契约",
+      "Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.": "跨包邮件与短信外呼投递能力契约 message.send/1，将业务包与外部通道网关解耦。",
+      "Outbound messaging": "外呼消息投递",
+      "Dispatch outbound email or SMS messages across tenant gateway providers.": "通过租户绑定的消息网关投递外发邮件或短信。",
+      "Send message": "发送消息",
+      "Enqueue or deliver an outbound message on the specified channel.": "在指定通道上排队或投递外发消息。",
+      "Channel": "发送通道",
+      "Recipient address": "接收方地址或号码",
+      "Subject": "消息主题",
+      "Message body": "消息正文",
+      "Source reference": "来源单据标识",
+      "Dispatches an outbound SMS message": "投递一条外发短信消息",
+      "sms": "sms",
+      "+8613800138000": "+8613800138000",
+      "Alert": "提醒",
+      "Appointment confirmed": "预约已确认",
+      "SMS-001": "SMS-001"
+    }
+  },
+  "blueprint": {
+    "roots": [
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "message.send"
+      }
+    ],
+    "assets": [
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "message.send"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "message.send",
+          "major": 1,
+          "title": "Outbound messaging",
+          "description": "Dispatch outbound email or SMS messages across tenant gateway providers.",
+          "actions": [
+            {
+              "name": "send",
+              "title": "Send message",
+              "description": "Enqueue or deliver an outbound message on the specified channel.",
+              "payload": [
+                {
+                  "name": "channel",
+                  "label": "Channel",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "recipient",
+                  "label": "Recipient address",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "subject",
+                  "label": "Subject",
+                  "type": "text"
+                },
+                {
+                  "name": "body",
+                  "label": "Message body",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "reference",
+                  "label": "Source reference",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "tests": [
+            {
+              "name": "sends",
+              "title": "Dispatches an outbound SMS message",
+              "action": "send",
+              "payload": {
+                "channel": "sms",
+                "recipient": "+8613800138000",
+                "subject": "Alert",
+                "body": "Appointment confirmed",
+                "reference": "SMS-001"
+              }
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "Outbound messaging contract": "消息触达契约",
+              "Outbound email and SMS delivery capability contract message.send/1 decoupling CRM and business apps from external gateways.": "跨包邮件与短信外呼投递能力契约 message.send/1，将业务包与外部通道网关解耦。",
+              "Outbound messaging": "外呼消息投递",
+              "Dispatch outbound email or SMS messages across tenant gateway providers.": "通过租户绑定的消息网关投递外发邮件或短信。",
+              "Send message": "发送消息",
+              "Enqueue or deliver an outbound message on the specified channel.": "在指定通道上排队或投递外发消息。",
+              "Channel": "发送通道",
+              "Recipient address": "接收方地址或号码",
+              "Subject": "消息主题",
+              "Message body": "消息正文",
+              "Source reference": "来源单据标识",
+              "Dispatches an outbound SMS message": "投递一条外发短信消息",
+              "sms": "sms",
+              "+8613800138000": "+8613800138000",
+              "Alert": "提醒",
+              "Appointment confirmed": "预约已确认",
+              "SMS-001": "SMS-001"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

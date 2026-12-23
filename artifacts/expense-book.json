@@ -1,0 +1,452 @@
+{
+  "id": "expense-book",
+  "version": "0.1.0",
+  "minXirangVersion": "0.6.0",
+  "title": "Expense Book",
+  "namespace": "expensebook",
+  "description": "Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.",
+  "requires": [
+    "gl-contract@^0.1.3"
+  ],
+  "contracts": {
+    "optional": [
+      "gl.post/2"
+    ]
+  },
+  "languages": {
+    "zh-CN": {
+      "Expense Book": "费用流水账",
+      "Ledger": "费用台账",
+      "Expense entry": "费用流水",
+      "Expense entries": "费用流水列表",
+      "Subject": "费用摘要",
+      "Category": "费用类别",
+      "Travel": "差旅交通",
+      "Office": "办公行政",
+      "Software": "云服务与软件",
+      "Hospitality": "业务招待",
+      "Amount": "金额（元）",
+      "Notes": "备注凭据",
+      "Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.": "基于 gl-contract 契约构建的轻量级团队费用报销与日常支出流水台账（零横向套件耦合）。",
+      "user": "经办人",
+      "manager": "财务主管"
+    }
+  },
+  "blueprint": {
+    "roots": [
+      {
+        "app": "build",
+        "kind": "app",
+        "name": "expensebook"
+      }
+    ],
+    "assets": [
+      {
+        "ref": {
+          "app": "build",
+          "kind": "app",
+          "name": "expensebook"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1",
+        "requires": [
+          {
+            "app": "build",
+            "kind": "object",
+            "name": "expensebook.entry"
+          },
+          {
+            "app": "build",
+            "kind": "page",
+            "name": "expensebook.entry"
+          }
+        ],
+        "body": {
+          "icon": "banknotes",
+          "name": "expensebook",
+          "title": "Expense Book",
+          "pages": [
+            "expensebook.entry"
+          ],
+          "groups": [
+            {
+              "title": "Ledger",
+              "pages": [
+                "expensebook.entry"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "app": "build",
+              "kind": "object",
+              "name": "expensebook.entry"
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "Expense Book": "费用流水账",
+              "Ledger": "费用台账",
+              "Expense entry": "费用流水",
+              "Expense entries": "费用流水列表",
+              "Subject": "费用摘要",
+              "Category": "费用类别",
+              "Travel": "差旅交通",
+              "Office": "办公行政",
+              "Software": "云服务与软件",
+              "Hospitality": "业务招待",
+              "Amount": "金额（元）",
+              "Notes": "备注凭据",
+              "Lightweight team expense reimbursement and daily cash-outflow ledger built purely on gl-contract with zero horizontal suite coupling.": "基于 gl-contract 契约构建的轻量级团队费用报销与日常支出流水台账（零横向套件耦合）。",
+              "user": "经办人",
+              "manager": "财务主管"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "object",
+          "name": "expensebook.entry"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1",
+        "requires": [],
+        "provides": [
+          {
+            "kind": "interface",
+            "name": "expensebook.entry",
+            "inputs": {
+              "type": ""
+            },
+            "outputs": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number"
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "travel",
+                    "office",
+                    "cloud",
+                    "hospitality"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "revision"
+              ]
+            },
+            "roles": null,
+            "side": "pure"
+          }
+        ],
+        "body": {
+          "display": "title",
+          "icon": "banknotes",
+          "naming": "EXP-{year}-{n:5}",
+          "fields": [
+            {
+              "name": "title",
+              "title": "Subject",
+              "type": "text",
+              "sourceType": "user-input",
+              "required": true,
+              "search": true
+            },
+            {
+              "name": "category",
+              "title": "Category",
+              "type": "choice",
+              "required": true,
+              "default": "travel",
+              "choices": "travel:Travel,office:Office,cloud:Software,hospitality:Hospitality"
+            },
+            {
+              "name": "amount",
+              "title": "Amount",
+              "type": "decimal",
+              "required": true,
+              "default": "0"
+            },
+            {
+              "name": "notes",
+              "title": "Notes",
+              "type": "longtext",
+              "sourceType": "user-input"
+            }
+          ],
+          "access": [
+            {
+              "role": "user",
+              "read": "team",
+              "create": true,
+              "edit": true
+            },
+            {
+              "role": "manager",
+              "read": "all",
+              "create": true,
+              "edit": true,
+              "archive": true
+            }
+          ],
+          "name": "entry",
+          "namespace": "expensebook",
+          "plural": "Expense entries",
+          "title": "Expense entry",
+          "type": "expensebook.entry",
+          "view": {
+            "columns": [
+              "title",
+              "category",
+              "amount"
+            ],
+            "filters": [],
+            "group": "category",
+            "lanes": "",
+            "layout": "table",
+            "search": "",
+            "sort": [
+              {
+                "direction": "ascending",
+                "sortKey": "title"
+              }
+            ],
+            "version": 1
+          },
+          "schemaVersions": [
+            {
+              "version": "schema.sha256.39b147aa0feaaacdaacfbcb9994783244458dbaceb0e9bae2a41223295fcf2f0",
+              "family": 1
+            }
+          ]
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "page",
+          "name": "expensebook.entry"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1",
+        "requires": [
+          {
+            "app": "build",
+            "kind": "action",
+            "name": "expensebook.entry.create"
+          },
+          {
+            "app": "build",
+            "kind": "action",
+            "name": "expensebook.entry.edit"
+          },
+          {
+            "app": "build",
+            "kind": "object",
+            "name": "expensebook.entry"
+          }
+        ],
+        "body": {
+          "actionTriggers": [
+            {
+              "actions": [
+                {
+                  "app": "build",
+                  "kind": "action",
+                  "name": "expensebook.entry.create"
+                },
+                {
+                  "app": "build",
+                  "kind": "action",
+                  "name": "expensebook.entry.edit"
+                }
+              ],
+              "binding": "page",
+              "id": "page"
+            },
+            {
+              "binding": "list",
+              "id": "list",
+              "owner": "binding:list"
+            },
+            {
+              "binding": "detail",
+              "id": "detail",
+              "owner": "binding:detail"
+            }
+          ],
+          "dataBindings": [
+            {
+              "fields": [
+                {
+                  "name": "title"
+                },
+                {
+                  "name": "category"
+                },
+                {
+                  "name": "amount"
+                },
+                {
+                  "name": "notes"
+                }
+              ],
+              "id": "list",
+              "kind": "record",
+              "model": {
+                "fields": [
+                  {
+                    "name": "title"
+                  },
+                  {
+                    "name": "category"
+                  },
+                  {
+                    "name": "amount"
+                  },
+                  {
+                    "name": "notes"
+                  }
+                ],
+                "type": "expensebook.entry"
+              },
+              "object": {
+                "app": "build",
+                "kind": "object",
+                "name": "expensebook.entry"
+              },
+              "owner": "binding:list",
+              "ports": {
+                "selectionMode": "write",
+                "widget": "table"
+              }
+            },
+            {
+              "fields": [
+                {
+                  "name": "title"
+                },
+                {
+                  "name": "category"
+                },
+                {
+                  "name": "amount"
+                },
+                {
+                  "name": "notes"
+                }
+              ],
+              "id": "detail",
+              "kind": "record",
+              "model": {
+                "fields": [
+                  {
+                    "name": "title"
+                  },
+                  {
+                    "name": "category"
+                  },
+                  {
+                    "name": "amount"
+                  },
+                  {
+                    "name": "notes"
+                  }
+                ],
+                "type": "expensebook.entry"
+              },
+              "object": {
+                "app": "build",
+                "kind": "object",
+                "name": "expensebook.entry"
+              },
+              "owner": "binding:detail",
+              "ports": {
+                "selectionMode": "read",
+                "widget": "detail"
+              }
+            }
+          ],
+          "format": 4,
+          "inputSchema": {},
+          "name": "expensebook.entry",
+          "object": {
+            "app": "build",
+            "kind": "object",
+            "name": "expensebook.entry"
+          },
+          "scopeVisibility": {
+            "owners": {
+              "detail": "binding:detail",
+              "list": "binding:list"
+            },
+            "root": "page",
+            "scopes": [
+              {
+                "id": "page",
+                "kind": "page"
+              },
+              {
+                "binding": "list",
+                "id": "binding:list",
+                "kind": "page",
+                "parent": "page"
+              },
+              {
+                "binding": "detail",
+                "id": "binding:detail",
+                "kind": "page",
+                "parent": "page"
+              }
+            ]
+          },
+          "title": "Expense entries",
+          "widgetSpec": {
+            "body": {
+              "document": null,
+              "layout": "list-detail",
+              "sections": [
+                {
+                  "binding": "list",
+                  "id": "list",
+                  "triggers": [
+                    "list"
+                  ]
+                },
+                {
+                  "binding": "detail",
+                  "id": "detail",
+                  "triggers": [
+                    "detail"
+                  ]
+                }
+              ]
+            },
+            "format": "xirang.page.web.v1"
+          }
+        }
+      }
+    ]
+  }
+}

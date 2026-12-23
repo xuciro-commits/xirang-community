@@ -1,0 +1,1059 @@
+{
+  "id": "field-contract",
+  "version": "0.1.3",
+  "title": "Field contracts",
+  "namespace": "fieldcontract",
+  "description": "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.",
+  "languages": {
+    "zh-CN": {
+      "Field contracts": "现场能力契约",
+      "Accept mass evidence": "采信称量证据",
+      "First reading": "首个读数时间",
+      "First sequence": "起始序号",
+      "Instrument assignment": "仪器绑定",
+      "Label code": "标签码",
+      "Label printing": "标签打印",
+      "Last reading": "末个读数时间",
+      "Last sequence": "结束序号",
+      "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+      "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+      "Mass measurement": "称重",
+      "Net mass": "净重",
+      "Request label": "申请标签",
+      "Request measurement": "申请称重",
+      "Scan code": "扫码标识",
+      "Station": "工位",
+      "Work reference": "作业编号",
+      "Close measurement request": "关闭测量申请",
+      "Field incident reporting": "现场异常上报",
+      "Report a field incident": "上报现场异常",
+      "Incident reason": "异常原因",
+      "Observed at": "现场发生时间",
+      "Confirm connection recovery": "确认设备恢复",
+      "Measurement": "测量作业",
+      "Reweighed mass": "复称净重",
+      "State": "状态",
+      "Actuator": "执行设备",
+      "Authorize one execution": "领取单次执行许可",
+      "Controlled device operation": "受控设备操作",
+      "Device capability": "设备能力",
+      "Outcome": "执行结果",
+      "Outcome details": "结果说明",
+      "Receipt serial": "实物回执码",
+      "Record device outcome": "登记设备回执",
+      "Refuse execution": "拒绝执行",
+      "Request operation": "申请执行",
+      "Scan physical receipt": "扫描实物回执",
+      "Production station pass-through": "产线工站过站防呆",
+      "Arm station pass-through": "下达工站过站",
+      "Verify station pass-through": "核验工站过站",
+      "Center Code": "中心编码",
+      "Interlock passed": "防呆检测通过",
+      "Process reading": "工艺实测值",
+      "Automated material transport": "自动物料搬运调度",
+      "Request automated transport": "申请自动搬运",
+      "Carrier code": "载具或托盘码",
+      "Origin zone": "起点库位",
+      "Destination zone": "目标库位",
+      "Assigned AGV": "指派车号",
+      "RCS task receipt": "调度系统回执号"
+    }
+  },
+  "blueprint": {
+    "roots": [
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "measure.mass"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "label.print"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "field.execute"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "field.alert"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "station.pass"
+      },
+      {
+        "app": "build",
+        "kind": "contract",
+        "name": "material.move"
+      }
+    ],
+    "assets": [
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "field.alert"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "field.alert",
+          "major": 1,
+          "title": "Field incident reporting",
+          "actions": [
+            {
+              "name": "report",
+              "title": "Report a field incident",
+              "payload": [
+                {
+                  "name": "binding",
+                  "label": "Instrument assignment",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "job",
+                  "label": "Measurement",
+                  "type": "text"
+                },
+                {
+                  "name": "reason",
+                  "label": "Incident reason",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "occurred",
+                  "label": "Observed at",
+                  "type": "datetime",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "restore",
+              "title": "Confirm connection recovery",
+              "payload": [
+                {
+                  "name": "binding",
+                  "label": "Instrument assignment",
+                  "ref": "field.binding",
+                  "type": "string",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "reads": [
+            "reviews"
+          ],
+          "readSchemas": {
+            "reviews": [
+              {
+                "name": "work",
+                "description": "Work reference",
+                "type": "string"
+              },
+              {
+                "name": "repeated",
+                "description": "Reweighed mass",
+                "type": "quantity"
+              },
+              {
+                "name": "state",
+                "description": "State",
+                "type": "string",
+                "required": true
+              }
+            ]
+          },
+          "languages": {
+            "zh-CN": {
+              "Field contracts": "现场能力契约",
+              "Accept mass evidence": "采信称量证据",
+              "First reading": "首个读数时间",
+              "First sequence": "起始序号",
+              "Instrument assignment": "仪器绑定",
+              "Label code": "标签码",
+              "Label printing": "标签打印",
+              "Last reading": "末个读数时间",
+              "Last sequence": "结束序号",
+              "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+              "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+              "Mass measurement": "称重",
+              "Net mass": "净重",
+              "Request label": "申请标签",
+              "Request measurement": "申请称重",
+              "Scan code": "扫码标识",
+              "Station": "工位",
+              "Work reference": "作业编号",
+              "Close measurement request": "关闭测量申请",
+              "Field incident reporting": "现场异常上报",
+              "Report a field incident": "上报现场异常",
+              "Incident reason": "异常原因",
+              "Observed at": "现场发生时间",
+              "Confirm connection recovery": "确认设备恢复",
+              "Measurement": "测量作业",
+              "Reweighed mass": "复称净重",
+              "State": "状态",
+              "Actuator": "执行设备",
+              "Authorize one execution": "领取单次执行许可",
+              "Controlled device operation": "受控设备操作",
+              "Device capability": "设备能力",
+              "Outcome": "执行结果",
+              "Outcome details": "结果说明",
+              "Receipt serial": "实物回执码",
+              "Record device outcome": "登记设备回执",
+              "Refuse execution": "拒绝执行",
+              "Request operation": "申请执行",
+              "Scan physical receipt": "扫描实物回执",
+              "Production station pass-through": "产线工站过站防呆",
+              "Arm station pass-through": "下达工站过站",
+              "Verify station pass-through": "核验工站过站",
+              "Center Code": "中心编码",
+              "Interlock passed": "防呆检测通过",
+              "Process reading": "工艺实测值",
+              "Automated material transport": "自动物料搬运调度",
+              "Request automated transport": "申请自动搬运",
+              "Carrier code": "载具或托盘码",
+              "Origin zone": "起点库位",
+              "Destination zone": "目标库位",
+              "Assigned AGV": "指派车号",
+              "RCS task receipt": "调度系统回执号"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "field.execute"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "field.execute",
+          "major": 1,
+          "title": "Controlled device operation",
+          "actions": [
+            {
+              "name": "request",
+              "title": "Request operation",
+              "payload": [
+                {
+                  "name": "station",
+                  "label": "Station",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "capability",
+                  "label": "Device capability",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "work",
+                  "label": "Work reference",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "take",
+              "title": "Authorize one execution",
+              "payload": [
+                {
+                  "name": "endpoint",
+                  "label": "Actuator",
+                  "type": "string",
+                  "ref": "field.endpoint",
+                  "required": true
+                },
+                {
+                  "name": "serial",
+                  "label": "Receipt serial",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "rejectjob",
+              "title": "Refuse execution",
+              "payload": [
+                {
+                  "name": "endpoint",
+                  "label": "Actuator",
+                  "type": "string",
+                  "ref": "field.endpoint",
+                  "required": true
+                },
+                {
+                  "name": "reason",
+                  "label": "Outcome details",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "result",
+              "title": "Record device outcome",
+              "payload": [
+                {
+                  "name": "endpoint",
+                  "label": "Actuator",
+                  "type": "string",
+                  "ref": "field.endpoint",
+                  "required": true
+                },
+                {
+                  "name": "serial",
+                  "label": "Receipt serial",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "outcome",
+                  "label": "Outcome",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "reason",
+                  "label": "Outcome details",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "scan",
+              "title": "Scan physical receipt",
+              "payload": [
+                {
+                  "name": "endpoint",
+                  "label": "Actuator",
+                  "type": "string",
+                  "ref": "field.endpoint",
+                  "required": true
+                },
+                {
+                  "name": "serial",
+                  "label": "Receipt serial",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "reads": [
+            "results"
+          ],
+          "readSchemas": {
+            "results": [
+              {
+                "name": "capability",
+                "description": "Device capability",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "station",
+                "description": "Station",
+                "type": "reference",
+                "required": true
+              },
+              {
+                "name": "work",
+                "description": "Work reference",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "state",
+                "description": "State",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "serial",
+                "description": "Receipt serial",
+                "type": "string"
+              }
+            ]
+          },
+          "languages": {
+            "zh-CN": {
+              "Field contracts": "现场能力契约",
+              "Accept mass evidence": "采信称量证据",
+              "First reading": "首个读数时间",
+              "First sequence": "起始序号",
+              "Instrument assignment": "仪器绑定",
+              "Label code": "标签码",
+              "Label printing": "标签打印",
+              "Last reading": "末个读数时间",
+              "Last sequence": "结束序号",
+              "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+              "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+              "Mass measurement": "称重",
+              "Net mass": "净重",
+              "Request label": "申请标签",
+              "Request measurement": "申请称重",
+              "Scan code": "扫码标识",
+              "Station": "工位",
+              "Work reference": "作业编号",
+              "Close measurement request": "关闭测量申请",
+              "Field incident reporting": "现场异常上报",
+              "Report a field incident": "上报现场异常",
+              "Incident reason": "异常原因",
+              "Observed at": "现场发生时间",
+              "Confirm connection recovery": "确认设备恢复",
+              "Measurement": "测量作业",
+              "Reweighed mass": "复称净重",
+              "State": "状态",
+              "Actuator": "执行设备",
+              "Authorize one execution": "领取单次执行许可",
+              "Controlled device operation": "受控设备操作",
+              "Device capability": "设备能力",
+              "Outcome": "执行结果",
+              "Outcome details": "结果说明",
+              "Receipt serial": "实物回执码",
+              "Record device outcome": "登记设备回执",
+              "Refuse execution": "拒绝执行",
+              "Request operation": "申请执行",
+              "Scan physical receipt": "扫描实物回执",
+              "Production station pass-through": "产线工站过站防呆",
+              "Arm station pass-through": "下达工站过站",
+              "Verify station pass-through": "核验工站过站",
+              "Center Code": "中心编码",
+              "Interlock passed": "防呆检测通过",
+              "Process reading": "工艺实测值",
+              "Automated material transport": "自动物料搬运调度",
+              "Request automated transport": "申请自动搬运",
+              "Carrier code": "载具或托盘码",
+              "Origin zone": "起点库位",
+              "Destination zone": "目标库位",
+              "Assigned AGV": "指派车号",
+              "RCS task receipt": "调度系统回执号"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "label.print"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "label.print",
+          "major": 1,
+          "title": "Label printing",
+          "actions": [
+            {
+              "name": "request",
+              "title": "Request label",
+              "payload": [
+                {
+                  "name": "station",
+                  "label": "Station",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "code",
+                  "label": "Label code",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "Field contracts": "现场能力契约",
+              "Accept mass evidence": "采信称量证据",
+              "First reading": "首个读数时间",
+              "First sequence": "起始序号",
+              "Instrument assignment": "仪器绑定",
+              "Label code": "标签码",
+              "Label printing": "标签打印",
+              "Last reading": "末个读数时间",
+              "Last sequence": "结束序号",
+              "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+              "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+              "Mass measurement": "称重",
+              "Net mass": "净重",
+              "Request label": "申请标签",
+              "Request measurement": "申请称重",
+              "Scan code": "扫码标识",
+              "Station": "工位",
+              "Work reference": "作业编号",
+              "Close measurement request": "关闭测量申请",
+              "Field incident reporting": "现场异常上报",
+              "Report a field incident": "上报现场异常",
+              "Incident reason": "异常原因",
+              "Observed at": "现场发生时间",
+              "Confirm connection recovery": "确认设备恢复",
+              "Measurement": "测量作业",
+              "Reweighed mass": "复称净重",
+              "State": "状态",
+              "Actuator": "执行设备",
+              "Authorize one execution": "领取单次执行许可",
+              "Controlled device operation": "受控设备操作",
+              "Device capability": "设备能力",
+              "Outcome": "执行结果",
+              "Outcome details": "结果说明",
+              "Receipt serial": "实物回执码",
+              "Record device outcome": "登记设备回执",
+              "Refuse execution": "拒绝执行",
+              "Request operation": "申请执行",
+              "Scan physical receipt": "扫描实物回执",
+              "Production station pass-through": "产线工站过站防呆",
+              "Arm station pass-through": "下达工站过站",
+              "Verify station pass-through": "核验工站过站",
+              "Center Code": "中心编码",
+              "Interlock passed": "防呆检测通过",
+              "Process reading": "工艺实测值",
+              "Automated material transport": "自动物料搬运调度",
+              "Request automated transport": "申请自动搬运",
+              "Carrier code": "载具或托盘码",
+              "Origin zone": "起点库位",
+              "Destination zone": "目标库位",
+              "Assigned AGV": "指派车号",
+              "RCS task receipt": "调度系统回执号"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "material.move"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "material.move",
+          "major": 1,
+          "title": "Automated material transport",
+          "actions": [
+            {
+              "name": "request",
+              "title": "Request automated transport",
+              "payload": [
+                {
+                  "name": "work",
+                  "label": "Work reference",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "carrier",
+                  "label": "Carrier code",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "fromzone",
+                  "label": "Origin zone",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "tozone",
+                  "label": "Destination zone",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "reads": [
+            "moves"
+          ],
+          "readSchemas": {
+            "moves": [
+              {
+                "name": "work",
+                "description": "Work reference",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "carrier",
+                "description": "Carrier code",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "fromzone",
+                "description": "Origin zone",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "tozone",
+                "description": "Destination zone",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "agv",
+                "description": "Assigned AGV",
+                "type": "string"
+              },
+              {
+                "name": "receipt",
+                "description": "RCS task receipt",
+                "type": "string"
+              },
+              {
+                "name": "state",
+                "description": "State",
+                "type": "string",
+                "required": true
+              }
+            ]
+          },
+          "languages": {
+            "zh-CN": {
+              "Field contracts": "现场能力契约",
+              "Accept mass evidence": "采信称量证据",
+              "First reading": "首个读数时间",
+              "First sequence": "起始序号",
+              "Instrument assignment": "仪器绑定",
+              "Label code": "标签码",
+              "Label printing": "标签打印",
+              "Last reading": "末个读数时间",
+              "Last sequence": "结束序号",
+              "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+              "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+              "Mass measurement": "称重",
+              "Net mass": "净重",
+              "Request label": "申请标签",
+              "Request measurement": "申请称重",
+              "Scan code": "扫码标识",
+              "Station": "工位",
+              "Work reference": "作业编号",
+              "Close measurement request": "关闭测量申请",
+              "Field incident reporting": "现场异常上报",
+              "Report a field incident": "上报现场异常",
+              "Incident reason": "异常原因",
+              "Observed at": "现场发生时间",
+              "Confirm connection recovery": "确认设备恢复",
+              "Measurement": "测量作业",
+              "Reweighed mass": "复称净重",
+              "State": "状态",
+              "Actuator": "执行设备",
+              "Authorize one execution": "领取单次执行许可",
+              "Controlled device operation": "受控设备操作",
+              "Device capability": "设备能力",
+              "Outcome": "执行结果",
+              "Outcome details": "结果说明",
+              "Receipt serial": "实物回执码",
+              "Record device outcome": "登记设备回执",
+              "Refuse execution": "拒绝执行",
+              "Request operation": "申请执行",
+              "Scan physical receipt": "扫描实物回执",
+              "Production station pass-through": "产线工站过站防呆",
+              "Arm station pass-through": "下达工站过站",
+              "Verify station pass-through": "核验工站过站",
+              "Center Code": "中心编码",
+              "Interlock passed": "防呆检测通过",
+              "Process reading": "工艺实测值",
+              "Automated material transport": "自动物料搬运调度",
+              "Request automated transport": "申请自动搬运",
+              "Carrier code": "载具或托盘码",
+              "Origin zone": "起点库位",
+              "Destination zone": "目标库位",
+              "Assigned AGV": "指派车号",
+              "RCS task receipt": "调度系统回执号"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "measure.mass"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "measure.mass",
+          "major": 1,
+          "title": "Mass measurement",
+          "actions": [
+            {
+              "name": "request",
+              "title": "Request measurement",
+              "payload": [
+                {
+                  "name": "station",
+                  "label": "Station",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "scan",
+                  "label": "Scan code",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "work",
+                  "label": "Work reference",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "withdraw",
+              "title": "Close measurement request",
+              "payload": [
+                {
+                  "name": "work",
+                  "label": "Work reference",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "capture",
+              "title": "Accept mass evidence",
+              "payload": [
+                {
+                  "name": "binding",
+                  "label": "Instrument assignment",
+                  "ref": "field.binding",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "scan",
+                  "label": "Scan code",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "started",
+                  "label": "First reading",
+                  "type": "datetime",
+                  "required": true
+                },
+                {
+                  "name": "captured",
+                  "label": "Last reading",
+                  "type": "datetime",
+                  "required": true
+                },
+                {
+                  "name": "firstseq",
+                  "label": "First sequence",
+                  "type": "integer",
+                  "required": true
+                },
+                {
+                  "name": "lastseq",
+                  "label": "Last sequence",
+                  "type": "integer",
+                  "required": true
+                },
+                {
+                  "name": "mass",
+                  "label": "Net mass",
+                  "type": "quantity",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "reads": [
+            "results"
+          ],
+          "readSchemas": {
+            "results": [
+              {
+                "name": "station",
+                "description": "Station",
+                "type": "reference",
+                "required": true
+              },
+              {
+                "name": "work",
+                "description": "Work reference",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "scan",
+                "description": "Scan code",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "mass",
+                "description": "Net mass",
+                "type": "quantity"
+              },
+              {
+                "name": "captured",
+                "description": "Last reading",
+                "type": "datetime"
+              }
+            ]
+          },
+          "languages": {
+            "zh-CN": {
+              "Field contracts": "现场能力契约",
+              "Accept mass evidence": "采信称量证据",
+              "First reading": "首个读数时间",
+              "First sequence": "起始序号",
+              "Instrument assignment": "仪器绑定",
+              "Label code": "标签码",
+              "Label printing": "标签打印",
+              "Last reading": "末个读数时间",
+              "Last sequence": "结束序号",
+              "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+              "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+              "Mass measurement": "称重",
+              "Net mass": "净重",
+              "Request label": "申请标签",
+              "Request measurement": "申请称重",
+              "Scan code": "扫码标识",
+              "Station": "工位",
+              "Work reference": "作业编号",
+              "Close measurement request": "关闭测量申请",
+              "Field incident reporting": "现场异常上报",
+              "Report a field incident": "上报现场异常",
+              "Incident reason": "异常原因",
+              "Observed at": "现场发生时间",
+              "Confirm connection recovery": "确认设备恢复",
+              "Measurement": "测量作业",
+              "Reweighed mass": "复称净重",
+              "State": "状态",
+              "Actuator": "执行设备",
+              "Authorize one execution": "领取单次执行许可",
+              "Controlled device operation": "受控设备操作",
+              "Device capability": "设备能力",
+              "Outcome": "执行结果",
+              "Outcome details": "结果说明",
+              "Receipt serial": "实物回执码",
+              "Record device outcome": "登记设备回执",
+              "Refuse execution": "拒绝执行",
+              "Request operation": "申请执行",
+              "Scan physical receipt": "扫描实物回执",
+              "Production station pass-through": "产线工站过站防呆",
+              "Arm station pass-through": "下达工站过站",
+              "Verify station pass-through": "核验工站过站",
+              "Center Code": "中心编码",
+              "Interlock passed": "防呆检测通过",
+              "Process reading": "工艺实测值",
+              "Automated material transport": "自动物料搬运调度",
+              "Request automated transport": "申请自动搬运",
+              "Carrier code": "载具或托盘码",
+              "Origin zone": "起点库位",
+              "Destination zone": "目标库位",
+              "Assigned AGV": "指派车号",
+              "RCS task receipt": "调度系统回执号"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "contract",
+          "name": "station.pass"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1.contract-1",
+        "requires": [],
+        "body": {
+          "name": "station.pass",
+          "major": 1,
+          "title": "Production station pass-through",
+          "actions": [
+            {
+              "name": "request",
+              "title": "Arm station pass-through",
+              "payload": [
+                {
+                  "name": "station",
+                  "label": "Station",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "work",
+                  "label": "Work reference",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "workcenter",
+                  "label": "Center Code",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "serial",
+                  "label": "Scan code",
+                  "type": "text",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "check",
+              "title": "Verify station pass-through",
+              "payload": [
+                {
+                  "name": "scan",
+                  "label": "Scan code",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "passed",
+                  "label": "Interlock passed",
+                  "type": "boolean",
+                  "required": true
+                },
+                {
+                  "name": "metric",
+                  "label": "Process reading",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "reason",
+                  "label": "Outcome details",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "reads": [
+            "passes"
+          ],
+          "readSchemas": {
+            "passes": [
+              {
+                "name": "station",
+                "description": "Station",
+                "type": "reference",
+                "required": true
+              },
+              {
+                "name": "work",
+                "description": "Work reference",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "workcenter",
+                "description": "Center Code",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "serial",
+                "description": "Scan code",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "state",
+                "description": "State",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "metric",
+                "description": "Process reading",
+                "type": "string"
+              }
+            ]
+          },
+          "languages": {
+            "zh-CN": {
+              "Field contracts": "现场能力契约",
+              "Accept mass evidence": "采信称量证据",
+              "First reading": "首个读数时间",
+              "First sequence": "起始序号",
+              "Instrument assignment": "仪器绑定",
+              "Label code": "标签码",
+              "Label printing": "标签打印",
+              "Last reading": "末个读数时间",
+              "Last sequence": "结束序号",
+              "Mass evidence and label request contracts.": "称量取证与标签请求的统一契约。",
+              "Mass evidence, label printing, MES station pass-through and automated AGV/RCS transport contracts.": "覆盖称量取证、标签打印、MES 产线过站防呆与 AGV/RCS 自动搬运调度的统一现场契约。",
+              "Mass measurement": "称重",
+              "Net mass": "净重",
+              "Request label": "申请标签",
+              "Request measurement": "申请称重",
+              "Scan code": "扫码标识",
+              "Station": "工位",
+              "Work reference": "作业编号",
+              "Close measurement request": "关闭测量申请",
+              "Field incident reporting": "现场异常上报",
+              "Report a field incident": "上报现场异常",
+              "Incident reason": "异常原因",
+              "Observed at": "现场发生时间",
+              "Confirm connection recovery": "确认设备恢复",
+              "Measurement": "测量作业",
+              "Reweighed mass": "复称净重",
+              "State": "状态",
+              "Actuator": "执行设备",
+              "Authorize one execution": "领取单次执行许可",
+              "Controlled device operation": "受控设备操作",
+              "Device capability": "设备能力",
+              "Outcome": "执行结果",
+              "Outcome details": "结果说明",
+              "Receipt serial": "实物回执码",
+              "Record device outcome": "登记设备回执",
+              "Refuse execution": "拒绝执行",
+              "Request operation": "申请执行",
+              "Scan physical receipt": "扫描实物回执",
+              "Production station pass-through": "产线工站过站防呆",
+              "Arm station pass-through": "下达工站过站",
+              "Verify station pass-through": "核验工站过站",
+              "Center Code": "中心编码",
+              "Interlock passed": "防呆检测通过",
+              "Process reading": "工艺实测值",
+              "Automated material transport": "自动物料搬运调度",
+              "Request automated transport": "申请自动搬运",
+              "Carrier code": "载具或托盘码",
+              "Origin zone": "起点库位",
+              "Destination zone": "目标库位",
+              "Assigned AGV": "指派车号",
+              "RCS task receipt": "调度系统回执号"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

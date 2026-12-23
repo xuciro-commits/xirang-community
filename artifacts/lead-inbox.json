@@ -1,0 +1,475 @@
+{
+  "id": "lead-inbox",
+  "version": "0.1.0",
+  "minXirangVersion": "0.6.0",
+  "title": "Lead Inbox",
+  "namespace": "leadinbox",
+  "description": "Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.",
+  "requires": [
+    "lead-contract@^0.1.0"
+  ],
+  "contracts": {
+    "optional": [
+      "lead.intake/1"
+    ]
+  },
+  "languages": {
+    "zh-CN": {
+      "Lead Inbox": "线索收件箱",
+      "Pipeline": "线索跟进",
+      "Lead": "客户线索",
+      "Leads": "客户线索列表",
+      "Lead title": "线索标题",
+      "Company": "客户企业",
+      "Contact": "联系人与电话",
+      "Stage": "跟进阶段",
+      "New": "新线索",
+      "Contacted": "已触达",
+      "Qualified": "已确认意向",
+      "Follow-up notes": "跟进纪要",
+      "Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.": "基于 lead-contract 契约构建的轻量级客户线索登记与跟进台账（零横向套件耦合）。",
+      "user": "销售顾问",
+      "manager": "销售主管"
+    }
+  },
+  "blueprint": {
+    "roots": [
+      {
+        "app": "build",
+        "kind": "app",
+        "name": "leadinbox"
+      }
+    ],
+    "assets": [
+      {
+        "ref": {
+          "app": "build",
+          "kind": "app",
+          "name": "leadinbox"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1",
+        "requires": [
+          {
+            "app": "build",
+            "kind": "object",
+            "name": "leadinbox.lead"
+          },
+          {
+            "app": "build",
+            "kind": "page",
+            "name": "leadinbox.lead"
+          }
+        ],
+        "body": {
+          "icon": "identification",
+          "name": "leadinbox",
+          "title": "Lead Inbox",
+          "pages": [
+            "leadinbox.lead"
+          ],
+          "groups": [
+            {
+              "title": "Pipeline",
+              "pages": [
+                "leadinbox.lead"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "app": "build",
+              "kind": "object",
+              "name": "leadinbox.lead"
+            }
+          ],
+          "languages": {
+            "zh-CN": {
+              "Lead Inbox": "线索收件箱",
+              "Pipeline": "线索跟进",
+              "Lead": "客户线索",
+              "Leads": "客户线索列表",
+              "Lead title": "线索标题",
+              "Company": "客户企业",
+              "Contact": "联系人与电话",
+              "Stage": "跟进阶段",
+              "New": "新线索",
+              "Contacted": "已触达",
+              "Qualified": "已确认意向",
+              "Follow-up notes": "跟进纪要",
+              "Lightweight inbound sales lead capture and follow-up book built purely on lead-contract with zero horizontal CRM suite coupling.": "基于 lead-contract 契约构建的轻量级客户线索登记与跟进台账（零横向套件耦合）。",
+              "user": "销售顾问",
+              "manager": "销售主管"
+            }
+          }
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "object",
+          "name": "leadinbox.lead"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1",
+        "requires": [],
+        "provides": [
+          {
+            "kind": "interface",
+            "name": "leadinbox.lead",
+            "inputs": {
+              "type": ""
+            },
+            "outputs": {
+              "type": "object",
+              "properties": {
+                "archived": {
+                  "type": "boolean"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "contact": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "integer"
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "contacted",
+                    "qualified"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "revision"
+              ]
+            },
+            "roles": null,
+            "side": "pure"
+          }
+        ],
+        "body": {
+          "display": "title",
+          "icon": "identification",
+          "naming": "LEAD-{year}-{n:5}",
+          "fields": [
+            {
+              "name": "title",
+              "title": "Lead title",
+              "type": "text",
+              "sourceType": "user-input",
+              "required": true,
+              "search": true
+            },
+            {
+              "name": "company",
+              "title": "Company",
+              "type": "text",
+              "sourceType": "user-input",
+              "required": true,
+              "search": true
+            },
+            {
+              "name": "contact",
+              "title": "Contact",
+              "type": "text",
+              "sourceType": "user-input",
+              "required": true
+            },
+            {
+              "name": "stage",
+              "title": "Stage",
+              "type": "choice",
+              "required": true,
+              "default": "new",
+              "choices": "new:New,contacted:Contacted,qualified:Qualified"
+            },
+            {
+              "name": "notes",
+              "title": "Follow-up notes",
+              "type": "longtext",
+              "sourceType": "user-input"
+            }
+          ],
+          "access": [
+            {
+              "role": "user",
+              "read": "team",
+              "create": true,
+              "edit": true
+            },
+            {
+              "role": "manager",
+              "read": "all",
+              "create": true,
+              "edit": true,
+              "archive": true
+            }
+          ],
+          "name": "lead",
+          "namespace": "leadinbox",
+          "plural": "Leads",
+          "title": "Lead",
+          "type": "leadinbox.lead",
+          "view": {
+            "columns": [
+              "title",
+              "company",
+              "stage",
+              "contact"
+            ],
+            "filters": [],
+            "group": "stage",
+            "lanes": "",
+            "layout": "table",
+            "search": "",
+            "sort": [
+              {
+                "direction": "ascending",
+                "sortKey": "title"
+              }
+            ],
+            "version": 1
+          },
+          "schemaVersions": [
+            {
+              "version": "schema.sha256.6033afbe38ba1bd50809107fc07b2d06f19795e191624d1e0d82c5343f87ecbe",
+              "family": 1
+            }
+          ]
+        }
+      },
+      {
+        "ref": {
+          "app": "build",
+          "kind": "page",
+          "name": "leadinbox.lead"
+        },
+        "contractVersion": 1,
+        "sourceVersion": "1",
+        "requires": [
+          {
+            "app": "build",
+            "kind": "action",
+            "name": "leadinbox.lead.create"
+          },
+          {
+            "app": "build",
+            "kind": "action",
+            "name": "leadinbox.lead.edit"
+          },
+          {
+            "app": "build",
+            "kind": "object",
+            "name": "leadinbox.lead"
+          }
+        ],
+        "body": {
+          "actionTriggers": [
+            {
+              "actions": [
+                {
+                  "app": "build",
+                  "kind": "action",
+                  "name": "leadinbox.lead.create"
+                },
+                {
+                  "app": "build",
+                  "kind": "action",
+                  "name": "leadinbox.lead.edit"
+                }
+              ],
+              "binding": "page",
+              "id": "page"
+            },
+            {
+              "binding": "list",
+              "id": "list",
+              "owner": "binding:list"
+            },
+            {
+              "binding": "detail",
+              "id": "detail",
+              "owner": "binding:detail"
+            }
+          ],
+          "dataBindings": [
+            {
+              "fields": [
+                {
+                  "name": "title"
+                },
+                {
+                  "name": "company"
+                },
+                {
+                  "name": "contact"
+                },
+                {
+                  "name": "stage"
+                },
+                {
+                  "name": "notes"
+                }
+              ],
+              "id": "list",
+              "kind": "record",
+              "model": {
+                "fields": [
+                  {
+                    "name": "title"
+                  },
+                  {
+                    "name": "company"
+                  },
+                  {
+                    "name": "contact"
+                  },
+                  {
+                    "name": "stage"
+                  },
+                  {
+                    "name": "notes"
+                  }
+                ],
+                "type": "leadinbox.lead"
+              },
+              "object": {
+                "app": "build",
+                "kind": "object",
+                "name": "leadinbox.lead"
+              },
+              "owner": "binding:list",
+              "ports": {
+                "selectionMode": "write",
+                "widget": "table"
+              }
+            },
+            {
+              "fields": [
+                {
+                  "name": "title"
+                },
+                {
+                  "name": "company"
+                },
+                {
+                  "name": "contact"
+                },
+                {
+                  "name": "stage"
+                },
+                {
+                  "name": "notes"
+                }
+              ],
+              "id": "detail",
+              "kind": "record",
+              "model": {
+                "fields": [
+                  {
+                    "name": "title"
+                  },
+                  {
+                    "name": "company"
+                  },
+                  {
+                    "name": "contact"
+                  },
+                  {
+                    "name": "stage"
+                  },
+                  {
+                    "name": "notes"
+                  }
+                ],
+                "type": "leadinbox.lead"
+              },
+              "object": {
+                "app": "build",
+                "kind": "object",
+                "name": "leadinbox.lead"
+              },
+              "owner": "binding:detail",
+              "ports": {
+                "selectionMode": "read",
+                "widget": "detail"
+              }
+            }
+          ],
+          "format": 4,
+          "inputSchema": {},
+          "name": "leadinbox.lead",
+          "object": {
+            "app": "build",
+            "kind": "object",
+            "name": "leadinbox.lead"
+          },
+          "scopeVisibility": {
+            "owners": {
+              "detail": "binding:detail",
+              "list": "binding:list"
+            },
+            "root": "page",
+            "scopes": [
+              {
+                "id": "page",
+                "kind": "page"
+              },
+              {
+                "binding": "list",
+                "id": "binding:list",
+                "kind": "page",
+                "parent": "page"
+              },
+              {
+                "binding": "detail",
+                "id": "binding:detail",
+                "kind": "page",
+                "parent": "page"
+              }
+            ]
+          },
+          "title": "Leads",
+          "widgetSpec": {
+            "body": {
+              "document": null,
+              "layout": "list-detail",
+              "sections": [
+                {
+                  "binding": "list",
+                  "id": "list",
+                  "triggers": [
+                    "list"
+                  ]
+                },
+                {
+                  "binding": "detail",
+                  "id": "detail",
+                  "triggers": [
+                    "detail"
+                  ]
+                }
+              ]
+            },
+            "format": "xirang.page.web.v1"
+          }
+        }
+      }
+    ]
+  }
+}
